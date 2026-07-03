@@ -9,7 +9,7 @@ description: >
   single-file, unambiguous changes — see "When to skip" below.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.2.1 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.2.2 -->
 
 ## When to use
 
@@ -56,20 +56,27 @@ Once an approach is chosen, present the design in clear sections:
   responsibility of each
 - **Out of scope** — anything explicitly NOT being changed
 
-Wait for the user to approve before moving on.
+Wait for the user to approve before moving on. If the user asks to write the
+plan, continue, or start implementation after seeing the design, treat that as
+approval only when the intent is clear, then save the design doc before doing
+anything else.
 
 ### Step 5 — Save the design doc
 
-Save to `docs/plans/YYYY-MM-DD-<feature-name>-design.md` using the structure
-from Step 4.
+After approval, save to `docs/plans/YYYY-MM-DD-<feature-name>-design.md` using
+the structure from Step 4. Create `docs/plans/` if needed.
+
+Verify the file exists after writing it. Report the saved path before handing
+off to the next skill.
 
 ### Step 6 — Hand off to coding-agent-write-plan
 
-Once the design is approved, use the `coding-agent-write-plan` skill to turn
-it into an implementation plan.
+Only after the design doc has been saved, use the `coding-agent-write-plan`
+skill to turn it into an implementation plan.
 
 ## Notes
 
 - This is a dialogue, not a form. Keep it conversational.
 - If the user already gave a detailed, unambiguous spec, acknowledge it and
-  move straight to Step 4 — don't re-litigate decisions they already made.
+  move straight to Step 4 — don't re-litigate decisions they already made. A
+  clear spec can shorten the conversation, but it does not skip the design doc.

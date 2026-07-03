@@ -43,8 +43,10 @@ Before changing code:
 For non-trivial feature work, use installed Claude Code skills instead of
 custom one-off prompts:
 
-1. `/coding-agent-kit:brainstorm-feature` - explore intent and approve a design.
-2. `/coding-agent-kit:write-plan` - turn the design into concrete tasks.
+1. `/coding-agent-kit:brainstorm-feature` - explore intent, approve a design,
+   and save `docs/plans/*-design.md`.
+2. `/coding-agent-kit:write-plan` - turn the saved design doc into concrete
+   tasks.
 3. `/coding-agent-kit:implement-task` - implement one task at a time, or
    `/coding-agent-kit:implement-plan` - implement all remaining tasks when the
    approved plan is clear.

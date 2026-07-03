@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.2.2] - 2026-07-03
+
+### Changed
+
+- Required saved `*-design.md` artifacts before creating feature plans.
+- Made brainstorm skills verify and report the saved design doc before
+  handing off to plan generation.
+- Made review skills stop when the design doc or plan artifact is missing.
+
 ## [1.2.1] - 2026-07-01
 
 ### Changed

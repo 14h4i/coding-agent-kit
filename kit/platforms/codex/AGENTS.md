@@ -43,8 +43,9 @@ Before changing code:
 For non-trivial feature work, use the installed Codex skills instead of
 deprecated custom prompts:
 
-1. `$coding-agent-brainstorm-feature` - explore intent and approve a design.
-2. `$coding-agent-write-plan` - turn the design into concrete tasks.
+1. `$coding-agent-brainstorm-feature` - explore intent, approve a design, and
+   save `docs/plans/*-design.md`.
+2. `$coding-agent-write-plan` - turn the saved design doc into concrete tasks.
 3. `$coding-agent-implement-task` - implement one task at a time, or
    `$coding-agent-implement-plan` - implement all remaining tasks when the
    approved plan is clear.

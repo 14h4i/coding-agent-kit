@@ -8,7 +8,7 @@ description: >
   Does NOT refactor code, merge branches, or deploy.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.2.1 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.2.2 -->
 
 ## Prerequisites
 
@@ -18,6 +18,9 @@ Expects two files in `docs/plans/`:
 
 If the user specifies a feature name or plan file, use that. Otherwise use
 the most recently modified pair in `docs/plans/`.
+
+If either file is missing, stop and report the missing artifact. Do not
+reconstruct the design from memory, chat history, or the plan alone.
 
 If tasks are not all checked, say so and ask whether to review anyway or
 wait until implementation is complete.

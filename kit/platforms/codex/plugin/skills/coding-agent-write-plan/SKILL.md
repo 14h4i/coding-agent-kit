@@ -1,31 +1,41 @@
 ---
 name: coding-agent-write-plan
 description: >
-  Use after a design has been approved, or when the user says "write a plan",
-  "break this down into tasks", or asks for a concrete implementation plan.
-  Produce a file-by-file plan with executable tasks and no placeholders.
+  Use after an approved design doc exists, or when the user says "write a
+  plan" or "break this down into tasks" after brainstorming. Read the
+  approved docs/plans/*-design.md first, then produce a file-by-file plan with
+  executable tasks and no placeholders.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.2.1 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.2.2 -->
 
 ## Prerequisites
 
-Expect one of:
+Expect an approved design doc from `$coding-agent-brainstorm-feature`:
 
-- A design doc from `$coding-agent-brainstorm-feature`.
-- A clear, unambiguous spec from the user.
+- `docs/plans/*-design.md`
 
-If neither exists and the request is non-trivial, use
-`$coding-agent-brainstorm-feature` first.
+If no design doc exists for a non-trivial feature, stop and use
+`$coding-agent-brainstorm-feature` first. A clear user spec can make the
+design doc short, but it does not replace the design doc.
 
 ## Process
 
-### Step 1 - Map Files
+### Step 1 - Select and Read the Design Doc
+
+- If the user specifies a design doc, use it.
+- Otherwise, use the most relevant `docs/plans/*-design.md`; if several could
+  match, ask which one to use.
+- Read the design doc before planning.
+
+Stop if no matching design doc exists.
+
+### Step 2 - Map Files
 
 List every file that will be created or modified and each file's
 responsibility. Get this decomposition right before writing tasks.
 
-### Step 2 - Break Into Tasks
+### Step 3 - Break Into Tasks
 
 Each task should be small enough to implement and verify independently.
 
@@ -45,7 +55,7 @@ Use this format:
 The checkbox is mechanical. `$coding-agent-implement-task` flips it when the
 task is done.
 
-### Step 3 - Avoid Plan Failures
+### Step 4 - Avoid Plan Failures
 
 Do not write:
 
@@ -56,16 +66,16 @@ Do not write:
 - "Similar to Task N".
 - References to undefined types, functions, or files.
 
-### Step 4 - Self-Review
+### Step 5 - Self-Review
 
 Check:
 
-- Every design requirement maps to a task.
+- Every design doc requirement maps to a task.
 - Every task has concrete implementation details.
 - File responsibilities remain coherent.
 - The plan stays within scope.
 
-### Step 5 - Save
+### Step 6 - Save
 
 Save to `docs/plans/YYYY-MM-DD-<feature-name>-plan.md`.
 

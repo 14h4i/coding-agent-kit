@@ -1,6 +1,6 @@
 # coding-agent-kit - Antigravity Rules
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.2.1 lang=en -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.2.2 lang=en -->
 
 Applies to Google Antigravity when the coding-agent-kit plugin is loaded. Workspace rules in `.agents/rules/` may add more specific repository guidance.
 
@@ -44,8 +44,9 @@ Before changing code:
 For non-trivial feature work, use installed Antigravity skills instead of
 custom one-off prompts:
 
-1. the `brainstorm-feature` skill - explore intent and approve a design.
-2. the `write-plan` skill - turn the design into concrete tasks.
+1. the `brainstorm-feature` skill - explore intent, approve a design, and
+   save `docs/plans/*-design.md`.
+2. the `write-plan` skill - turn the saved design doc into concrete tasks.
 3. the `implement-task` skill - implement one task at a time, or the
    `implement-plan` skill - implement all remaining tasks when the approved
    plan is clear.

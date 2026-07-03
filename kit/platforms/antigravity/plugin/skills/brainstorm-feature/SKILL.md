@@ -7,7 +7,7 @@ description: >
   intent, compare approaches, and produce an approved design doc before code.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.2.1 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.2.2 -->
 
 ## When to Use
 
@@ -48,18 +48,26 @@ Once an approach is chosen, present:
 - **Files affected** - files to create or modify and their responsibilities.
 - **Out of scope** - what will not change.
 
-Wait for approval before moving on.
+Wait for approval before moving on. If the user asks to write the plan,
+continue, or start implementation after seeing the design, treat that as
+approval only when the intent is clear, then save the design doc before doing
+anything else.
 
 ### Step 5 - Save the Design Doc
 
-Save to `docs/plans/YYYY-MM-DD-<feature-name>-design.md`.
+After approval, save to `docs/plans/YYYY-MM-DD-<feature-name>-design.md`.
+Create `docs/plans/` if needed.
+
+Verify the file exists after writing it. Report the saved path before handing
+off to the next skill.
 
 ### Step 6 - Hand Off
 
-After approval, use the `write-plan` skill from this plugin to produce the implementation
-plan.
+Only after the design doc has been saved, use the `write-plan` skill from this
+plugin to produce the implementation plan.
 
 ## Notes
 
 - Keep the conversation practical.
-- If the user already provided a clear spec, move directly to the design.
+- If the user already provided a clear spec, move directly to the design. A
+  clear spec can shorten the conversation, but it does not skip the design doc.

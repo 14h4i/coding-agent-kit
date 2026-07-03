@@ -7,7 +7,7 @@ description: >
   produce a manual test checklist.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.2.1 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.2.2 -->
 
 ## Prerequisites
 
@@ -15,6 +15,9 @@ Expect two files in `docs/plans/`:
 
 - `*-design.md` - approved design doc.
 - `*-plan.md` - implementation plan with tasks checked.
+
+If either file is missing, stop and report the missing artifact. Do not
+reconstruct the design from memory, chat history, or the plan alone.
 
 If tasks are not all checked, ask whether to review anyway.
 

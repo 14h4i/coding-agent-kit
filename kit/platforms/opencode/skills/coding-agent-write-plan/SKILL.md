@@ -1,34 +1,45 @@
 ---
 name: coding-agent-write-plan
 description: >
-  Use after a design has been approved (typically via coding-agent-brainstorm-feature),
-  or when the user says "write a plan", "break this down into tasks", "/plan".
-  Turns an approved design into a concrete, file-by-file implementation plan
-  with no placeholders — every step is something an engineer could execute
-  without guessing.
+  Use after an approved design doc exists (typically from
+  coding-agent-brainstorm-feature), or when the user says "write a plan",
+  "break this down into tasks", "/plan" after brainstorming. Reads the
+  approved docs/plans/*-design.md first, then turns it into a concrete,
+  file-by-file implementation plan with no placeholders.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.2.1 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.2.2 -->
 
 ## Prerequisites
 
-This skill expects a design — either:
-- A design doc from `coding-agent-brainstorm-feature` (docs/plans/*-design.md), or
-- A clear, unambiguous spec the user already provided
+This skill expects an approved design doc from
+`coding-agent-brainstorm-feature`:
 
-If neither exists and the request is non-trivial, use `coding-agent-brainstorm-feature`
-first.
+- `docs/plans/*-design.md`
+
+If no design doc exists for a non-trivial feature, stop and use
+`coding-agent-brainstorm-feature` first. A clear user spec can make the design
+doc short, but it does not replace the design doc.
 
 ## Process
 
-### Step 1 — Map files and responsibilities
+### Step 1 — Select and read the design doc
+
+- If the user specifies a design doc, use it.
+- Otherwise, use the most relevant `docs/plans/*-design.md`; if several could
+  match, ask which one to use.
+- Read the design doc before planning.
+
+Stop if no matching design doc exists.
+
+### Step 2 — Map files and responsibilities
 
 Before defining tasks, list every file that will be created or modified and
 what each one is responsible for. Each file should have one clear purpose.
 This is where decomposition decisions get made — get this right before
 splitting into tasks.
 
-### Step 2 — Break into tasks
+### Step 3 — Break into tasks
 
 Each task should be small enough to execute and verify independently
 (roughly: a focused chunk of work, not "build the whole feature"). Number
@@ -52,7 +63,7 @@ a test)
 The `- [ ] Status` checkbox is mechanical: `/implement` flips it to `- [x] Status`
 once the task is done and verified. Don't add any other meaning to it.
 
-### Step 3 — Never write these
+### Step 4 — Never write these
 
 These are plan failures — if you catch yourself writing any of these, stop
 and write the real thing instead:
@@ -66,7 +77,7 @@ and write the real thing instead:
 - Steps that describe what to do without showing how (code required for code steps)
 - References to types, functions, or methods not defined anywhere in the plan
 
-### Step 4 — Self-review
+### Step 5 — Self-review
 
 After writing the plan, check it against the design with fresh eyes:
 
@@ -78,7 +89,7 @@ After writing the plan, check it against the design with fresh eyes:
 
 Fix issues inline before presenting the plan.
 
-### Step 5 — Save the plan
+### Step 6 — Save the plan
 
 Save to `docs/plans/YYYY-MM-DD-<feature-name>-plan.md`.
 

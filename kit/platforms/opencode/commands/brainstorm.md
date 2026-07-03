@@ -3,7 +3,7 @@ description: Explore a feature idea through dialogue and produce an approved des
 agent: plan
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.2.1 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.2.2 -->
 
 Use the `coding-agent-brainstorm-feature` skill to turn this idea into a design.
 
@@ -12,4 +12,5 @@ Requirements:
 - Read relevant code and docs/ before asking questions
 - Ask only what's needed to resolve real ambiguity
 - Present the design in sections (Goal, Approach, Files affected, Out of scope) and wait for approval
-- Once approved, save the design doc and offer to continue with the `coding-agent-write-plan` skill
+- Once approved, save the design doc, verify the file exists, report the path,
+  and offer to continue with the `coding-agent-write-plan` skill
