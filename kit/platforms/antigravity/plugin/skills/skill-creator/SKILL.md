@@ -7,7 +7,7 @@ description: >
   passes a concrete context object for generating a project skill.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.2.2 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.3.0 -->
 
 ## Modes
 
@@ -42,7 +42,9 @@ Ask only what is missing:
 - What should the skill do?
 - What exact user phrases should trigger it?
 - What input and output should it expect?
-- Workspace-scoped (`.agents/skills/`) or global (`~/.gemini/config/skills/`)?
+- Workspace-scoped (`.agents/skills/`) or global? Prefer workspace scope for
+  project-specific skills. If global, ask whether this is Antigravity
+  app/editor or Antigravity CLI.
 - Is there a real reference file that shows the pattern?
 
 ### Step 2 - Read the Reference
@@ -63,7 +65,8 @@ or `billing-create-invoice`.
 Location:
 
 - Repo: `.agents/skills/<name>/SKILL.md`
-- Global: `~/.gemini/config/skills/<name>/SKILL.md`
+- App/editor global: `~/.gemini/config/skills/<name>/SKILL.md`
+- CLI global: `~/.gemini/antigravity-cli/skills/<name>/SKILL.md`
 
 Required format:
 

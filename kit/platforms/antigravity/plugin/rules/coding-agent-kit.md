@@ -1,6 +1,6 @@
 # coding-agent-kit - Antigravity Rules
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.2.2 lang=en -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.3.0 lang=en -->
 
 Applies to Google Antigravity when the coding-agent-kit plugin is loaded. Workspace rules in `.agents/rules/` may add more specific repository guidance.
 
@@ -11,7 +11,7 @@ Applies to Google Antigravity when the coding-agent-kit plugin is loaded. Worksp
 - Prioritize accuracy over speed.
 - Prefer the simplest solution that meets the requirement.
 - Only change what is in scope.
-- Never guess when information is insufficient - ask.
+- Inspect first; ask only when unresolved ambiguity materially affects the outcome.
 
 ---
 
@@ -19,11 +19,21 @@ Applies to Google Antigravity when the coding-agent-kit plugin is loaded. Worksp
 ## Communication
 
 - Be clear and direct.
-- If something is unclear, ask before proceeding.
-- If there are multiple interpretations, list them and confirm.
-- Don't hide uncertainty.
-- Keep explanations concise - don't restate the obvious.
+- State uncertainty clearly.
+- When interpretations differ materially, list them and confirm.
+- Preserve the conclusion, evidence, caveats, and next steps in final reports.
 <!-- COMMUNICATION_END -->
+
+---
+
+## Action Boundaries
+
+- For answer, explanation, review, diagnosis, or planning requests, inspect
+  and report; do not implement unless asked.
+- For change, build, or fix requests, make in-scope local edits and run
+  relevant non-destructive validation without asking first.
+- Confirm before destructive actions, external writes, purchases, costly work,
+  protected configuration changes, or material scope expansion.
 
 ---
 

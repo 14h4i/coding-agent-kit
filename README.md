@@ -46,6 +46,9 @@ domain and naming conventions instead of using the `coding-agent-` prefix.
 The Codex installer does not edit `~/.codex/config.toml`, model provider,
 approval policy, sandbox mode, auth, telemetry, MCP servers, or hooks.
 
+If `~/.codex/AGENTS.override.md` has content, the installer warns that it
+shadows `AGENTS.md` and asks before continuing without editing the override.
+
 Skills are installed directly so they work immediately. The plugin is also made
 available in the personal marketplace for the Codex plugin UI and sharing flow.
 
@@ -366,6 +369,8 @@ The Codex installer is designed for machines that already have Codex configured.
   or you pass `--force`.
 - Existing marketplace metadata is preserved; the plugin entry is appended or
   updated by name.
+- `status` reports the Codex plugin record state when the `codex` command can
+  inspect it; direct skills remain available without the command.
 - If the `codex` command is available, the CLI asks whether to install or
   refresh the Codex plugin record automatically.
 - Codex may need a restart or new session to load new global guidance, skills,
@@ -421,6 +426,9 @@ For Antigravity, `update` refreshes only the selected
 For Claude, `update` refreshes the managed `CLAUDE.md` block and the
 `coding-agent-kit` skills-directory plugin.
 
+`status` reports whether Claude recognizes the skills-directory plugin when the
+`claude` command can inspect it.
+
 ---
 
 ## Uninstall
@@ -462,7 +470,8 @@ kit/
 │   ├── antigravity/      # Antigravity plugin bundle
 │   └── claude/           # Claude CLAUDE.md source and plugin bundle
 └── shared/
-    └── overlays/         # Communication language overlays
+    ├── overlays/          # Communication language overlays
+    └── workflows/         # Shared action and execution contracts
 ```
 
 New agent targets should be added under `kit/platforms/<target>/`. Shared

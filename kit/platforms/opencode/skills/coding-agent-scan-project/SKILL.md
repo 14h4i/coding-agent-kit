@@ -4,10 +4,10 @@ description: >
   Use when starting work on an unfamiliar project, when asked to "understand
   this project", "scan the project", "analyze the codebase", or before making
   large changes. Scans the entire codebase to understand structure, stack,
-  patterns, and conventions, then generates the full opencode setup.
+  patterns, and conventions, then creates the project understanding docs.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.2.2 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.3.0 -->
 
 ## Process
 
@@ -86,10 +86,12 @@ Create `AGENTS.md` at root with:
 - docs/flows.md
 ```
 
-### Step 5 — Create .opencode/opencode.json
+### Step 5 — Review optional project configuration
 
-Override permissions for common workflows (edit/write allow, lint/test allow,
-build ask). Add MCP servers relevant to the stack.
+Do not create or modify `.opencode/opencode.json`, MCP servers, permissions,
+hooks, or provider settings during a scan. If the user explicitly requests a
+project configuration change, inspect the existing configuration, propose the
+smallest change, and get confirmation before writing it.
 
 ### Step 6 — Generate per-project skills via coding-agent-skill-creator
 

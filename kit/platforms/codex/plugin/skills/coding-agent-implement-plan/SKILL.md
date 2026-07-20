@@ -8,7 +8,7 @@ description: >
   the separate review-feature step.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.2.2 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.3.0 -->
 
 ## Prerequisites
 
@@ -43,8 +43,9 @@ sections.
 
 ### Step 2 - Check Batch Safety
 
-Before editing, confirm the remaining tasks can be executed as written.
-Stop and ask the user before proceeding if any task requires:
+Before editing, confirm the remaining tasks can be executed as written. Ask
+only when unresolved drift or ambiguity materially changes the approved scope.
+Stop before proceeding if any task requires:
 
 - A scope change or redesign.
 - Ambiguous product or business decisions.
@@ -59,10 +60,11 @@ Stop and ask the user before proceeding if any task requires:
 For each unchecked task, in plan order:
 
 1. Re-check that the files and assumptions for that task still match the repo.
-2. Follow the task's **How** section.
-3. Run the task's **Verify** step.
-4. If verification fails, fix only within that task's scope and rerun it.
-5. Change `- [ ] Status` to `- [x] Status` only after verification passes.
+2. Track the current task with native task tracking when available.
+3. Follow the task's **How** section and complete all in-scope subparts.
+4. Run the task's **Verify** step.
+5. If verification fails, fix only within that task's scope and rerun it.
+6. Change `- [ ] Status` to `- [x] Status` only after verification passes.
 
 Do not start a later task until the current task is verified and marked done.
 If a failure cannot be fixed within the current task's scope, stop, leave that

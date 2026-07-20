@@ -7,7 +7,7 @@ description: >
   stops for review before continuing.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.2.2 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.3.0 -->
 
 ## Prerequisites
 
@@ -37,17 +37,15 @@ Before writing code, quickly check whether the files this task touches still
 match what the plan assumes (e.g. the file still exists, the function
 signature the plan references is still there).
 
-If something has changed since the plan was written:
-- Don't improvise a fix or silently adapt the plan.
-- Stop and describe the discrepancy to the user. Ask whether to adjust the
-  plan (edit the plan file) or proceed differently.
+If something has changed since the plan was written, adapt within the approved
+scope when possible. Ask only when the discrepancy materially changes the
+intended outcome.
 
 ### Step 3 — Implement
 
-Follow the task's **How** section. Use the code as written in the plan —
-this is not a redesign step. If the plan's code needs a small adjustment to
-fit (e.g. an import path), make the minimal adjustment and note it in the
-report.
+Follow the task's **How** section and complete every in-scope subpart. Use
+opencode's todo mechanism when available. If the plan's code needs a small
+adjustment to fit, make the minimal adjustment and note it in the report.
 
 ### Step 4 — Verify
 

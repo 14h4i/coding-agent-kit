@@ -9,7 +9,7 @@ Applies to all projects. Per-project AGENTS.md overrides or extends these.
 - Prioritize accuracy over speed.
 - Prefer the simplest solution that meets the requirement.
 - Only change what is in scope.
-- Never guess when information is insufficient — ask.
+- Inspect first; ask only when unresolved ambiguity materially affects the outcome.
 
 ---
 
@@ -17,11 +17,21 @@ Applies to all projects. Per-project AGENTS.md overrides or extends these.
 ## Communication
 
 - Be clear and direct.
-- If something is unclear, ask before proceeding.
-- If there are multiple interpretations, list them and confirm.
-- Don't hide uncertainty.
-- Keep explanations concise — don't restate the obvious.
+- State uncertainty clearly.
+- When interpretations differ materially, list them and confirm.
+- Preserve the conclusion, evidence, caveats, and next steps in final reports.
 <!-- COMMUNICATION_END -->
+
+---
+
+## Action Boundaries
+
+- For answer, explanation, review, diagnosis, or planning requests, inspect
+  and report; do not implement unless asked.
+- For change, build, or fix requests, make in-scope local edits and run
+  relevant non-destructive validation without asking first.
+- Confirm before destructive actions, external writes, purchases, costly work,
+  protected configuration changes, or material scope expansion.
 
 ---
 
@@ -145,4 +155,4 @@ After completing a task:
 **Verification:** [command or steps to check]
 **Notes:** [if any]
 
-Keep it short. No filler.
+Keep reports focused; do not omit required facts, caveats, or next steps.

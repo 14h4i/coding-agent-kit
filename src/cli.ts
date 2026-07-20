@@ -9,6 +9,13 @@ import { homedir, platform } from "os"
 import { createInterface } from "readline"
 import chalk from "chalk"
 import ora from "ora"
+import { compareVersions } from "./shared/version.js"
+import {
+  extractManagedVersion,
+  isOwnedPluginDirectory,
+  pruneManagedDirectories,
+  syncManagedDirectory,
+} from "./shared/managed.js"
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const KIT_DIR = join(__dirname, "../kit")
@@ -25,6 +32,7 @@ const PLUGIN_NAME = "coding-agent-kit"
 
 const OPENCODE_CONFIG_DIR = join(homedir(), ".config", "opencode")
 const CODEX_HOME = process.env.CODEX_HOME || join(homedir(), ".codex")
+const CODEX_AGENTS_OVERRIDE_PATH = join(CODEX_HOME, "AGENTS.override.md")
 const CODEX_AGENTS_DIR = join(homedir(), ".agents")
 const CODEX_SKILLS_DIR = join(CODEX_AGENTS_DIR, "skills")
 const CODEX_PLUGIN_DEST = join(homedir(), "plugins", PLUGIN_NAME)
@@ -64,6 +72,7 @@ type AgentsPlan = {
 type StatusItem = {
   label: string
   ok: boolean
+  warning?: boolean
   version?: string | null
   stale?: boolean
   note?: string
@@ -146,36 +155,10 @@ function getPackageVersion(): string {
   }
 }
 
-function parseVersion(value: string | null | undefined): number[] | null {
-  if (!value || value === "unknown") return null
-  const main = value.split(/[+-]/, 1)[0]
-  const parts = main.split(".").map(part => Number(part))
-  if (parts.length === 0 || parts.some(part => !Number.isInteger(part) || part < 0)) return null
-  while (parts.length < 3) parts.push(0)
-  return parts.slice(0, 3)
-}
-
-function compareVersions(a: string | null | undefined, b: string | null | undefined): number | null {
-  const left = parseVersion(a)
-  const right = parseVersion(b)
-  if (!left || !right) return null
-
-  for (let i = 0; i < 3; i += 1) {
-    if (left[i] < right[i]) return -1
-    if (left[i] > right[i]) return 1
-  }
-  return 0
-}
-
 function isStaleVersion(installed: string | null | undefined): boolean {
   const current = getPackageVersion()
   if (!installed) return true
   return compareVersions(installed, current) === -1
-}
-
-function extractVersion(text: string): string | null {
-  const match = text.match(/version=([0-9]+(?:\.[0-9]+){0,2}(?:[-+][A-Za-z0-9.-]+)?)/)
-  return match?.[1] ?? null
 }
 
 function findManagedBlock(content: string, startPrefix: string): { start: number; end: number } | null {
@@ -191,13 +174,13 @@ function getManagedBlockVersion(content: string, startPrefix: string): string | 
   if (!block) return null
   const startLineEnd = content.indexOf("\n", block.start)
   const startLine = content.slice(block.start, startLineEnd === -1 ? block.end : startLineEnd)
-  return extractVersion(startLine)
+  return extractManagedVersion(startLine)
 }
 
 function getManagedFileVersion(path: string): string | null {
   if (!existsSync(path)) return null
   try {
-    return extractVersion(readFileSync(path, "utf-8"))
+    return extractManagedVersion(readFileSync(path, "utf-8"))
   } catch {
     return null
   }
@@ -278,58 +261,6 @@ async function getLatestNpmVersion(): Promise<string | null> {
   } finally {
     if (timeout) clearTimeout(timeout)
   }
-}
-
-function copyDir(src: string, dest: string, overwrite = false, dryRun = false): string[] {
-  const copied: string[] = []
-  if (!dryRun && !existsSync(dest)) mkdirSync(dest, { recursive: true })
-  for (const entry of readdirSync(src)) {
-    const srcPath = join(src, entry)
-    const destPath = join(dest, entry)
-    if (statSync(srcPath).isDirectory()) {
-      copied.push(...copyDir(srcPath, destPath, overwrite, dryRun))
-    } else if (!existsSync(destPath) || overwrite) {
-      if (!dryRun) {
-        mkdirSync(dirname(destPath), { recursive: true })
-        copyFileSync(srcPath, destPath)
-      }
-      copied.push(destPath)
-    }
-  }
-  return copied
-}
-
-function copyDirTransformed(
-  src: string,
-  dest: string,
-  overwrite = false,
-  dryRun = false,
-  transform: (relativePath: string, content: string) => string = (_relativePath, content) => content,
-  base = src
-): string[] {
-  const copied: string[] = []
-  if (!dryRun && !existsSync(dest)) mkdirSync(dest, { recursive: true })
-
-  for (const entry of readdirSync(src)) {
-    const srcPath = join(src, entry)
-    const destPath = join(dest, entry)
-    if (statSync(srcPath).isDirectory()) {
-      copied.push(...copyDirTransformed(srcPath, destPath, overwrite, dryRun, transform, base))
-      continue
-    }
-
-    if (existsSync(destPath) && !overwrite) continue
-
-    const relativePath = srcPath.slice(base.length + 1).replace(/\\/g, "/")
-    const content = transform(relativePath, readFileSync(srcPath, "utf-8"))
-    if (!dryRun) {
-      mkdirSync(dirname(destPath), { recursive: true })
-      writeFileSync(destPath, content)
-    }
-    copied.push(destPath)
-  }
-
-  return copied
 }
 
 function listDirNames(path: string): string[] {
@@ -788,6 +719,28 @@ function getCodexAgentsPlan(lang: Lang): AgentsPlan {
   }
 }
 
+function hasCodexAgentsOverride(): boolean {
+  if (!existsSync(CODEX_AGENTS_OVERRIDE_PATH)) return false
+  try {
+    return readFileSync(CODEX_AGENTS_OVERRIDE_PATH, "utf-8").trim().length > 0
+  } catch {
+    return false
+  }
+}
+
+async function confirmCodexAgentsOverride(dryRun = false): Promise<boolean> {
+  if (!hasCodexAgentsOverride()) return true
+
+  console.log(chalk.yellow(`\nWarning: ${CODEX_AGENTS_OVERRIDE_PATH} is active and shadows ${join(CODEX_HOME, "AGENTS.md")}.`))
+  console.log(chalk.dim("The kit will not edit or remove the override file."))
+  if (dryRun) return true
+  if (!process.stdin.isTTY) {
+    console.log(chalk.yellow("Cannot ask for confirmation in non-interactive mode; Codex installation cancelled."))
+    return false
+  }
+  return confirm("Continue while the override is active?", false)
+}
+
 function applyCodexAgentsPlan(plan: AgentsPlan, dryRun = false): AgentsAction {
   if (plan.action === "created" || plan.action === "overwritten") {
     writeTextFile(plan.path, `${plan.block}\n`, dryRun)
@@ -1205,43 +1158,50 @@ function setOpencodeLang(lang: Lang, dryRun = false): boolean {
 
 function copyCodexSkills(overwrite: boolean, dryRun = false): { copied: number; skipped: string[] } {
   const skillsSrc = join(CODEX_DIR, "plugin", "skills")
-  const skipped: string[] = []
+  const skipped = new Set<string>()
+  const sourceSkillNames = new Set(listDirNames(skillsSrc))
   let copied = 0
 
-  for (const skillName of readdirSync(skillsSrc)) {
+  for (const skillName of sourceSkillNames) {
     const srcPath = join(skillsSrc, skillName)
-    if (!statSync(srcPath).isDirectory()) continue
     const destPath = join(CODEX_SKILLS_DIR, skillName)
     const destSkillPath = join(destPath, "SKILL.md")
+    const existingSkillIsManaged = existsSync(destSkillPath) && statSync(destSkillPath).isFile() &&
+      readFileSync(destSkillPath, "utf-8").includes(CODEX_SKILL_MARKER)
     const canOverwrite = overwrite ||
       !existsSync(destSkillPath) ||
-      readFileSync(destSkillPath, "utf-8").includes(CODEX_SKILL_MARKER)
+      existingSkillIsManaged
 
     if (!canOverwrite) {
-      skipped.push(skillName)
+      skipped.add(skillName)
       continue
     }
 
-    copied += copyDir(srcPath, destPath, true, dryRun).length
+    const result = syncManagedDirectory(srcPath, destPath, {
+      overwrite: true,
+      force: overwrite,
+      dryRun,
+      marker: CODEX_SKILL_MARKER,
+    })
+    copied += result.copied.length
   }
 
-  return { copied, skipped }
+  pruneManagedDirectories(CODEX_SKILLS_DIR, sourceSkillNames, CODEX_SKILL_MARKER, dryRun)
+  return { copied, skipped: [...skipped].sort() }
 }
 
-function copyCodexPlugin(dryRun = false): number {
-  const pluginSrc = join(CODEX_DIR, "plugin")
-  return copyDir(pluginSrc, CODEX_PLUGIN_DEST, true, dryRun).length
+function copyCodexPlugin(force: boolean, dryRun = false): { copied: number; skipped: boolean } {
+  return copyManagedPlugin(
+    join(CODEX_DIR, "plugin"),
+    CODEX_PLUGIN_DEST,
+    join(".codex-plugin", "plugin.json"),
+    force,
+    dryRun
+  )
 }
 
 function isManagedPluginDirectory(dirPath: string, manifestRelativePath: string): boolean {
-  const manifestPath = join(dirPath, manifestRelativePath)
-  if (!existsSync(manifestPath)) return false
-  try {
-    const manifest = readJsonFile(manifestPath)
-    return isRecord(manifest) && manifest.name === PLUGIN_NAME
-  } catch {
-    return false
-  }
+  return isOwnedPluginDirectory(dirPath, manifestRelativePath, PLUGIN_NAME)
 }
 
 function copyManagedPlugin(
@@ -1256,8 +1216,15 @@ function copyManagedPlugin(
     return { copied: 0, skipped: true }
   }
 
-  const copied = copyDirTransformed(srcPath, destPath, true, dryRun, transform).length
-  return { copied, skipped: false }
+  const result = syncManagedDirectory(srcPath, destPath, {
+    overwrite: true,
+    force,
+    dryRun,
+    marker: "CODING_AGENT_KIT_MANAGED",
+    allowUnmarkedOverwrite: true,
+    transform,
+  })
+  return { copied: result.copied.length, skipped: false }
 }
 
 function copyClaudePlugin(force: boolean, dryRun = false): { copied: number; skipped: boolean } {
@@ -1517,14 +1484,24 @@ async function cmdInstallOpencode(options: CommandOptions) {
   const skillsSrc = join(OPENCODE_DIR, "skills")
   if (existsSync(skillsSrc)) {
     console.log("")
-    const copied = copyDir(skillsSrc, join(OPENCODE_CONFIG_DIR, "skills"), false, options.dryRun)
-    console.log(chalk.green("  ✓") + `  skills/ — ${copied.length} files copied`)
+    const copied = syncManagedDirectory(skillsSrc, join(OPENCODE_CONFIG_DIR, "skills"), {
+      overwrite: false,
+      force: options.force,
+      dryRun: options.dryRun,
+      marker: OPENCODE_SKILL_MARKER,
+    })
+    console.log(chalk.green("  ✓") + `  skills/ — ${copied.copied.length} files copied`)
   }
 
   const cmdsSrc = join(OPENCODE_DIR, "commands")
   if (existsSync(cmdsSrc)) {
-    const copied = copyDir(cmdsSrc, join(OPENCODE_CONFIG_DIR, "commands"), false, options.dryRun)
-    console.log(chalk.green("  ✓") + `  commands/ — ${copied.length} files copied`)
+    const copied = syncManagedDirectory(cmdsSrc, join(OPENCODE_CONFIG_DIR, "commands"), {
+      overwrite: false,
+      force: options.force,
+      dryRun: options.dryRun,
+      marker: OPENCODE_COMMAND_MARKER,
+    })
+    console.log(chalk.green("  ✓") + `  commands/ — ${copied.copied.length} files copied`)
   }
 
   console.log(chalk.bold.green(options.dryRun ? "\n✅ Dry run complete.\n" : "\n✅ Install complete!\n"))
@@ -1543,6 +1520,8 @@ async function cmdInstallCodex(options: CommandOptions) {
   } else {
     console.log(chalk.dim("Codex not detected."))
   }
+
+  if (!await confirmCodexAgentsOverride(options.dryRun)) process.exit(0)
 
   const lang = await resolveLang(options.lang)
   let agentsPlan = getCodexAgentsPlan(lang)
@@ -1574,8 +1553,12 @@ async function cmdInstallCodex(options: CommandOptions) {
     console.log(chalk.yellow("  !") + `  skills/${skill} skipped (existing custom skill; use --force to overwrite)`)
   }
 
-  const pluginFiles = copyCodexPlugin(options.dryRun)
-  console.log(chalk.green("  ✓") + `  plugin — ${pluginFiles} files copied`)
+  const plugin = copyCodexPlugin(options.force, options.dryRun)
+  if (plugin.skipped) {
+    console.log(chalk.yellow("  !") + "  plugin skipped (existing directory is not a coding-agent-kit plugin; use --force to overwrite)")
+  } else {
+    console.log(chalk.green("  ✓") + `  plugin — ${plugin.copied} files copied`)
+  }
 
   const marketplaceAction = upsertCodexMarketplace(options.dryRun)
   console.log(chalk.green("  ✓") + `  marketplace (${marketplaceAction})`)
@@ -1669,6 +1652,7 @@ async function cmdInstallClaude(options: CommandOptions) {
   } else {
     console.log(chalk.green("  ✓") + `  plugin — ${plugin.copied} files copied`)
   }
+  printStatusItems([getClaudePluginRuntimeStatusItem()])
 
   console.log(chalk.bold.green(options.dryRun ? "\n✅ Dry run complete.\n" : "\n✅ Install complete!\n"))
   console.log("Next steps:")
@@ -1715,11 +1699,21 @@ async function cmdUpdateOpencode(options: CommandOptions) {
   const agentsAction = applyOpencodeAgentsPlan(agentsPlan, options.dryRun)
   console.log(chalk.green("  ✓") + `  AGENTS.md managed block (${agentsAction})`)
 
-  const s = copyDir(join(OPENCODE_DIR, "skills"), join(OPENCODE_CONFIG_DIR, "skills"), true, options.dryRun)
-  console.log(chalk.green("  ✓") + `  skills/ — ${s.length} files updated`)
+  const s = syncManagedDirectory(join(OPENCODE_DIR, "skills"), join(OPENCODE_CONFIG_DIR, "skills"), {
+    overwrite: true,
+    force: options.force,
+    dryRun: options.dryRun,
+    marker: OPENCODE_SKILL_MARKER,
+  })
+  console.log(chalk.green("  ✓") + `  skills/ — ${s.copied.length} files updated`)
 
-  const c = copyDir(join(OPENCODE_DIR, "commands"), join(OPENCODE_CONFIG_DIR, "commands"), true, options.dryRun)
-  console.log(chalk.green("  ✓") + `  commands/ — ${c.length} files updated`)
+  const c = syncManagedDirectory(join(OPENCODE_DIR, "commands"), join(OPENCODE_CONFIG_DIR, "commands"), {
+    overwrite: true,
+    force: options.force,
+    dryRun: options.dryRun,
+    marker: OPENCODE_COMMAND_MARKER,
+  })
+  console.log(chalk.green("  ✓") + `  commands/ — ${c.copied.length} files updated`)
 
   const jsonDest = join(OPENCODE_CONFIG_DIR, "opencode.json")
   if (existsSync(jsonDest)) {
@@ -1732,6 +1726,8 @@ async function cmdUpdateOpencode(options: CommandOptions) {
 
 async function cmdUpdateCodex(options: CommandOptions) {
   console.log(chalk.bold(`\n🔄 ${CLI_NAME} — Codex update\n`))
+
+  if (!await confirmCodexAgentsOverride(options.dryRun)) process.exit(0)
 
   const currentLang = getCodexManagedLang()
   const lang = options.lang ? await resolveLang(options.lang) : currentLang ?? "en"
@@ -1758,8 +1754,12 @@ async function cmdUpdateCodex(options: CommandOptions) {
     console.log(chalk.yellow("  !") + `  skills/${skill} skipped (existing custom skill; use --force to overwrite)`)
   }
 
-  const pluginFiles = copyCodexPlugin(options.dryRun)
-  console.log(chalk.green("  ✓") + `  plugin — ${pluginFiles} files updated`)
+  const plugin = copyCodexPlugin(options.force, options.dryRun)
+  if (plugin.skipped) {
+    console.log(chalk.yellow("  !") + "  plugin skipped (existing directory is not a coding-agent-kit plugin; use --force to overwrite)")
+  } else {
+    console.log(chalk.green("  ✓") + `  plugin — ${plugin.copied} files updated`)
+  }
 
   const marketplaceAction = upsertCodexMarketplace(options.dryRun)
   console.log(chalk.green("  ✓") + `  marketplace (${marketplaceAction})`)
@@ -1826,6 +1826,7 @@ async function cmdUpdateClaude(options: CommandOptions) {
   } else {
     console.log(chalk.green("  ✓") + `  plugin — ${plugin.copied} files updated`)
   }
+  printStatusItems([getClaudePluginRuntimeStatusItem()])
 
   console.log(chalk.bold.green(options.dryRun ? "\n✅ Dry run complete.\n" : "\n✅ Update complete!\n"))
 }
@@ -1860,10 +1861,16 @@ function printRemoveResult(label: string, result: RemoveResult) {
 
 function removeManagedDirectory(dirPath: string, markerFilePath: string, marker: string, dryRun = false): RemoveResult {
   if (!existsSync(dirPath)) return "missing"
-  if (!existsSync(markerFilePath)) return "skipped"
+  if (!existsSync(markerFilePath) || !statSync(markerFilePath).isFile()) return "skipped"
   const content = readFileSync(markerFilePath, "utf-8")
   if (!content.includes(marker)) return "skipped"
-  safeRemovePath(dirPath, dryRun)
+
+  const hasOtherEntries = readdirSync(dirPath).some(entry => join(dirPath, entry) !== markerFilePath)
+  if (hasOtherEntries) {
+    if (!dryRun) rmSync(markerFilePath, { force: true })
+  } else {
+    safeRemovePath(dirPath, dryRun)
+  }
   return "removed"
 }
 
@@ -1952,13 +1959,16 @@ async function cmdUninstallCodex(options: CommandOptions) {
   const agentsResult = removeManagedBlockFromFile(join(CODEX_HOME, "AGENTS.md"), CODEX_MANAGED_START_PREFIX, options.dryRun)
   printRemoveResult("AGENTS.md", agentsResult)
 
-  for (const skillName of listDirNames(join(CODEX_DIR, "plugin", "skills"))) {
+  for (const skillName of listDirNames(CODEX_SKILLS_DIR)) {
     const skillDir = join(CODEX_SKILLS_DIR, skillName)
     const result = removeManagedDirectory(skillDir, join(skillDir, "SKILL.md"), CODEX_SKILL_MARKER, options.dryRun)
     printRemoveResult(`skills/${skillName}`, result)
   }
 
-  printRemoveResult("plugin/coding-agent-kit", safeRemovePath(CODEX_PLUGIN_DEST, options.dryRun) ? "removed" : "missing")
+  printRemoveResult(
+    "plugin/coding-agent-kit",
+    removeManagedPluginDirectory(CODEX_PLUGIN_DEST, join(".codex-plugin", "plugin.json"), options.dryRun)
+  )
   printRemoveResult("marketplace entry", removeCodexMarketplaceEntry(options.dryRun))
   await maybeRemoveCodexPluginRecord(options.dryRun)
 
@@ -1979,13 +1989,13 @@ async function cmdUninstallOpencode(options: CommandOptions) {
   const agentsResult = removeManagedBlockFromFile(join(OPENCODE_CONFIG_DIR, "AGENTS.md"), OPENCODE_MANAGED_START_PREFIX, options.dryRun)
   printRemoveResult("AGENTS.md", agentsResult)
 
-  for (const skillName of listDirNames(join(OPENCODE_DIR, "skills"))) {
+  for (const skillName of listDirNames(join(OPENCODE_CONFIG_DIR, "skills"))) {
     const skillDir = join(OPENCODE_CONFIG_DIR, "skills", skillName)
     const result = removeManagedDirectory(skillDir, join(skillDir, "SKILL.md"), OPENCODE_SKILL_MARKER, options.dryRun)
     printRemoveResult(`skills/${skillName}`, result)
   }
 
-  for (const commandFile of listFileNames(join(OPENCODE_DIR, "commands"), ".md")) {
+  for (const commandFile of listFileNames(join(OPENCODE_CONFIG_DIR, "commands"), ".md")) {
     const commandPath = join(OPENCODE_CONFIG_DIR, "commands", commandFile)
     const result = removeManagedFile(commandPath, OPENCODE_COMMAND_MARKER, options.dryRun)
     printRemoveResult(`commands/${commandFile.replace(/\.md$/, "")}`, result)
@@ -2114,6 +2124,65 @@ function getCodexPluginStatusItem(): StatusItem {
   }
 }
 
+function getCodexPluginRecordStatusItem(): StatusItem {
+  if (!checkTool("codex").installed) {
+    return {
+      label: "Codex plugin record",
+      ok: true,
+      warning: true,
+      note: "Codex CLI unavailable; direct skills remain active",
+    }
+  }
+
+  const result = spawnSync("codex", ["plugin", "list", "--json"], { encoding: "utf-8" })
+  if (result.status !== 0) {
+    return {
+      label: "Codex plugin record",
+      ok: true,
+      warning: true,
+      note: "could not inspect plugin state",
+    }
+  }
+
+  try {
+    const parsed: unknown = JSON.parse(result.stdout)
+    const installed = isRecord(parsed) && Array.isArray(parsed.installed)
+      ? parsed.installed.find(plugin => {
+          if (!isRecord(plugin)) return false
+          if (plugin.pluginId === `${PLUGIN_NAME}@personal`) return true
+          return plugin.name === PLUGIN_NAME && plugin.marketplaceName === "personal"
+        })
+      : undefined
+
+    if (!isRecord(installed)) {
+      return {
+        label: "Codex plugin record",
+        ok: true,
+        warning: true,
+        note: "not installed; direct skills remain active",
+      }
+    }
+
+    const version = typeof installed.version === "string" ? installed.version : null
+    const enabled = installed.enabled === true
+    return {
+      label: "Codex plugin record",
+      ok: true,
+      warning: !enabled,
+      version,
+      stale: isStaleVersion(version),
+      note: enabled ? undefined : "installed but disabled",
+    }
+  } catch {
+    return {
+      label: "Codex plugin record",
+      ok: true,
+      warning: true,
+      note: "plugin state output unreadable",
+    }
+  }
+}
+
 function getPluginManifestStatusItem(label: string, manifestPath: string): StatusItem {
   if (!existsSync(manifestPath)) return { label, ok: false }
 
@@ -2135,9 +2204,125 @@ function getPluginManifestStatusItem(label: string, manifestPath: string): Statu
   }
 }
 
+function getAntigravityPluginStatusItem(label: string, pluginPath: string): StatusItem {
+  const manifestPath = join(pluginPath, "plugin.json")
+  if (!existsSync(manifestPath)) return { label, ok: false }
+
+  try {
+    const manifest = readJsonFile(manifestPath)
+    if (!isRecord(manifest) || manifest.name !== PLUGIN_NAME) {
+      return { label, ok: false, note: "not a coding-agent-kit plugin" }
+    }
+
+    const rulePath = join(pluginPath, "rules", "coding-agent-kit.md")
+    if (!existsSync(rulePath)) return { label, ok: false, note: "managed rule missing" }
+    const version = getManagedFileVersion(rulePath)
+    return {
+      label,
+      ok: true,
+      version,
+      stale: isStaleVersion(version),
+      note: version ? undefined : "version unknown",
+    }
+  } catch {
+    return { label, ok: false, note: "manifest unreadable" }
+  }
+}
+
+function getClaudePluginRuntimeStatusItem(): StatusItem {
+  if (!checkTool("claude").installed) {
+    return {
+      label: "Claude runtime plugin",
+      ok: true,
+      warning: true,
+      note: "Claude CLI unavailable; plugin files are installed",
+    }
+  }
+
+  const result = spawnSync("claude", ["plugin", "list", "--json"], { encoding: "utf-8" })
+  if (result.status !== 0) {
+    return {
+      label: "Claude runtime plugin",
+      ok: true,
+      warning: true,
+      note: "could not inspect plugin state",
+    }
+  }
+
+  try {
+    const parsed: unknown = JSON.parse(result.stdout)
+    if (!Array.isArray(parsed)) {
+      return {
+        label: "Claude runtime plugin",
+        ok: true,
+        warning: true,
+        note: "plugin state output unreadable",
+      }
+    }
+
+    const plugin = parsed.find(item => isRecord(item) && item.id === `${PLUGIN_NAME}@skills-dir`)
+    if (!isRecord(plugin)) {
+      return {
+        label: "Claude runtime plugin",
+        ok: true,
+        warning: true,
+        note: "not recognized; update Claude if needed",
+      }
+    }
+
+    const version = typeof plugin.version === "string" ? plugin.version : null
+    const enabled = plugin.enabled !== false
+    return {
+      label: "Claude runtime plugin",
+      ok: true,
+      warning: !enabled,
+      version,
+      stale: isStaleVersion(version),
+      note: enabled ? undefined : "recognized but disabled",
+    }
+  } catch {
+    return {
+      label: "Claude runtime plugin",
+      ok: true,
+      warning: true,
+      note: "plugin state output unreadable",
+    }
+  }
+}
+
+function getOpencodeSkillCollisionStatusItem(skillNames: string[]): StatusItem | null {
+  for (const skillName of skillNames) {
+    const opencodePath = join(OPENCODE_CONFIG_DIR, "skills", skillName, "SKILL.md")
+    const sharedPath = join(CODEX_SKILLS_DIR, skillName, "SKILL.md")
+    if (!existsSync(opencodePath) || !existsSync(sharedPath)) continue
+    try {
+      if (readFileSync(opencodePath, "utf-8") !== readFileSync(sharedPath, "utf-8")) {
+        return {
+          label: `skills/${skillName} duplicate source`,
+          ok: true,
+          warning: true,
+          note: "also present in ~/.agents/skills; keep the copies synchronized",
+        }
+      }
+    } catch {
+      return {
+        label: `skills/${skillName} duplicate source`,
+        ok: true,
+        warning: true,
+        note: "also present in ~/.agents/skills; could not compare copies",
+      }
+    }
+  }
+  return null
+}
+
 function printStatusItems(items: StatusItem[]) {
   for (const item of items) {
-    const icon = item.ok ? chalk.green("  ✓") : chalk.red("  ✗")
+    const icon = !item.ok
+      ? chalk.red("  ✗")
+      : item.warning
+        ? chalk.yellow("  !")
+        : chalk.green("  ✓")
     let line = `${icon}  ${item.label}`
 
     if (item.ok && item.version) {
@@ -2155,6 +2340,7 @@ function printStatusItems(items: StatusItem[]) {
 function printInstallStatusSummary(platformName: string, target: Target, items: StatusItem[]) {
   const missing = items.filter(item => !item.ok)
   const stale = items.filter(item => item.ok && item.stale)
+  const warnings = items.filter(item => item.ok && item.warning)
 
   if (missing.length > 0) {
     console.log(chalk.yellow(`\n${missing.length} item(s) missing. Run: `) + chalk.bold(`${CLI_NAME} install --target ${target}`))
@@ -2164,8 +2350,10 @@ function printInstallStatusSummary(platformName: string, target: Target, items: 
     console.log(chalk.yellow(`${stale.length} item(s) stale. Run: `) + chalk.bold(`${CLI_NAME} update --target ${target}`))
   }
 
-  if (missing.length === 0 && stale.length === 0) {
+  if (missing.length === 0 && stale.length === 0 && warnings.length === 0) {
     console.log(chalk.green(`\n${platformName} kit is fully installed and up to date.`))
+  } else if (missing.length === 0 && stale.length === 0) {
+    console.log(chalk.yellow(`\n${platformName} kit files are current with ${warnings.length} warning(s).`))
   }
 }
 
@@ -2199,6 +2387,8 @@ async function cmdStatusOpencode() {
     ...skillNames.map(name => getManagedFileStatusItem(`skills/${name}`, join(OPENCODE_CONFIG_DIR, "skills", name, "SKILL.md"))),
     ...commandNames.map(name => getManagedFileStatusItem(`commands/${name}`, join(OPENCODE_CONFIG_DIR, "commands", `${name}.md`))),
   ]
+  const collision = getOpencodeSkillCollisionStatusItem(skillNames)
+  if (collision) checks.push(collision)
 
   console.log(`\nKit files at ${chalk.dim(OPENCODE_CONFIG_DIR)}:`)
   printStatusItems(checks)
@@ -2220,12 +2410,21 @@ async function cmdStatusCodex() {
 
   const skillNames = listDirNames(join(CODEX_DIR, "plugin", "skills"))
 
-  const checks = [
+  const checks: StatusItem[] = [
     getManagedBlockStatusItem("AGENTS.md managed block", join(CODEX_HOME, "AGENTS.md"), CODEX_MANAGED_START_PREFIX),
     ...skillNames.map(name => getManagedFileStatusItem(`skills/${name}`, join(CODEX_SKILLS_DIR, name, "SKILL.md"))),
     getCodexPluginStatusItem(),
     { label: "marketplace entry", ok: hasCodexMarketplaceEntry() },
+    getCodexPluginRecordStatusItem(),
   ]
+  if (hasCodexAgentsOverride()) {
+    checks.push({
+      label: "AGENTS.override.md",
+      ok: true,
+      warning: true,
+      note: `shadows ${join(CODEX_HOME, "AGENTS.md")}`,
+    })
+  }
 
   console.log(`\nCodex files:`)
   printStatusItems(checks)
@@ -2253,7 +2452,7 @@ async function cmdStatusAntigravity() {
   for (const surface of surfaces) {
     const pluginPath = antigravitySurfacePath(surface)
     const prefix = surface === "app" ? "app" : "cli"
-    checks.push(getPluginManifestStatusItem(`${prefix}/plugin`, join(pluginPath, "plugin.json")))
+    checks.push(getAntigravityPluginStatusItem(`${prefix}/plugin`, pluginPath))
     if (installedSurfaces.includes(surface)) {
       checks.push(getManagedFileStatusItem(`${prefix}/rules/coding-agent-kit`, join(pluginPath, "rules", "coding-agent-kit.md")))
       checks.push(...skillNames.map(name =>
@@ -2286,6 +2485,7 @@ async function cmdStatusClaude() {
     getManagedBlockStatusItem("CLAUDE.md managed block", CLAUDE_GLOBAL_INSTRUCTIONS_PATH, CLAUDE_MANAGED_START_PREFIX),
     getPluginManifestStatusItem("plugin/coding-agent-kit", join(CLAUDE_PLUGIN_DEST, ".claude-plugin", "plugin.json")),
     ...skillNames.map(name => getManagedFileStatusItem(`skills/${name}`, join(CLAUDE_PLUGIN_DEST, "skills", name, "SKILL.md"))),
+    getClaudePluginRuntimeStatusItem(),
   ]
 
   console.log("\nClaude files:")

@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.3.0] - 2026-07-20
+
+### Added
+
+- Added managed-file synchronization that prunes stale kit-owned files while
+  preserving user-created files.
+- Added Codex override detection and Codex/Claude runtime plugin status checks.
+- Added shared workflow contracts and regression tests for all supported
+  targets.
+
+### Changed
+
+- Hardened plugin ownership checks for install, update, and uninstall.
+- Made the Antigravity manifest compatible with the current CLI schema.
+- Added safer OpenCode workflow permissions and removed unsolicited MCP/config
+  changes from project scanning.
+- Reduced repeated workflow instructions and clarified action boundaries for
+  current coding models.
+
 ## [1.2.2] - 2026-07-03
 
 ### Changed

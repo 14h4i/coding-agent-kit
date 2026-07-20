@@ -3,14 +3,7 @@ description: Implement the next task from an approved plan in docs/plans/
 agent: build
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.2.2 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.3.0 -->
 
-Use the `coding-agent-implement-task` skill to execute the next task from the plan.
-
-Requirements:
-- Use the Build agent — this step writes code
-- Execute exactly one task: implement, verify, mark it done in the plan file
-- If the codebase has drifted from what the plan assumes, stop and ask
-  rather than improvising
-- Report using the AGENTS.md Response Format
-- Ask whether to continue with the next task before doing so
+Use the `coding-agent-implement-task` skill to execute exactly one unchecked
+task, verify it, mark it done, and stop at the review checkpoint.

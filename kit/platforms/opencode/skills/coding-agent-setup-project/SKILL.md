@@ -7,13 +7,14 @@ description: >
   confirmation.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.2.2 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.3.0 -->
 
 ## Process
 
 ### Step 1 — Gather information (no files yet)
 
-Ask one at a time:
+Ask only for requirements that cannot be inferred. Batch independent questions
+when that is clearer:
 
 1. What is the goal of this project?
 2. Preferred stack? (or let the agent suggest one)
@@ -40,8 +41,9 @@ Once confirmed:
 
 ### Step 4 — Run coding-agent-scan-project
 
-Use the `coding-agent-scan-project` skill to create docs/, AGENTS.md, and
-.opencode/opencode.json.
+Use the `coding-agent-scan-project` skill to create docs/ and project guidance.
+Do not create `.opencode/opencode.json`, MCP servers, or other protected
+configuration unless the user explicitly requests it.
 
 ### Step 5 — Verify
 

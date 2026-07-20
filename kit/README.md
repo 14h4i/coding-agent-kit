@@ -36,14 +36,18 @@ kit/
 │           │   └── plugin.json
 │           └── skills/
 └── shared/
-    └── overlays/
-        ├── vi/communication.md
-        ├── ja/communication.md
-        ├── ko/communication.md
-        ├── zh/communication.md
-        ├── es/communication.md
-        ├── fr/communication.md
-        └── de/communication.md
+    ├── overlays/
+    │   ├── vi/communication.md
+    │   ├── ja/communication.md
+    │   ├── ko/communication.md
+    │   ├── zh/communication.md
+    │   ├── es/communication.md
+    │   ├── fr/communication.md
+    │   └── de/communication.md
+    └── workflows/
+        ├── autonomy.md
+        ├── execution-contract.md
+        └── feature-lifecycle.md
 ```
 
 ---
@@ -53,8 +57,9 @@ kit/
 Each platform owns its installable files under `kit/platforms/<target>/`.
 
 Shared resources live under `kit/shared/` only when they are genuinely reused
-by more than one platform. Today that is the Communication language overlay
-system.
+by more than one platform. This includes Communication overlays and the
+action, execution, and feature-lifecycle contracts. Platform skill files adapt
+those contracts to native paths and invocation syntax.
 
 ---
 
@@ -108,6 +113,9 @@ Installed into:
 - `~/.agents/plugins/marketplace.json` as a personal marketplace entry.
 
 The installer does not edit `~/.codex/config.toml`.
+If `~/.codex/AGENTS.override.md` has content, it warns before continuing and
+never edits that override file. `status` reports the plugin-record state when
+the Codex CLI can inspect it.
 
 ---
 

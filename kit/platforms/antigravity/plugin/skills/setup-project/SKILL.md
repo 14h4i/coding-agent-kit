@@ -7,13 +7,14 @@ description: >
   scaffold and verify the project.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.2.2 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.3.0 -->
 
 ## Process
 
 ### Step 1 - Gather Requirements
 
-Ask one question at a time:
+Ask only for requirements that cannot be inferred. Batch independent questions
+when that is clearer:
 
 1. What is the goal of the project?
 2. Preferred stack, if any?

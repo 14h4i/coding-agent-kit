@@ -7,7 +7,7 @@ description: >
   passes a concrete context object for generating a project skill.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.2.2 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.3.0 -->
 
 ## Modes
 

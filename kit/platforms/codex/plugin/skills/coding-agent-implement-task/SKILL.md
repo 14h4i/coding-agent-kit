@@ -6,7 +6,7 @@ description: >
   Implement exactly one task, verify it, mark it done, and stop for review.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.2.2 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.3.0 -->
 
 ## Prerequisites
 
@@ -32,14 +32,15 @@ If no plan exists and the request is still a broad goal, use
 
 ### Step 2 - Check for Drift
 
-Before editing, verify that files and assumptions in the task still match the
-current repository. If something has drifted, stop and ask whether to adjust
-the plan or proceed differently.
+Before editing, re-check that the task's files and assumptions still match the
+current repository. Ask only if unresolved drift materially changes the task;
+otherwise adapt within the approved scope.
 
 ### Step 3 - Implement
 
-Follow the task's **How** section. Make only the minimal adjustments needed to
-fit the current codebase.
+Follow the task's **How** section. Complete every in-scope subpart of the task,
+using native task tracking when available, and make only the minimal
+adjustments needed to fit the current codebase.
 
 ### Step 4 - Verify
 
