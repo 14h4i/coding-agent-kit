@@ -1,0 +1,5 @@
+# CODING_AGENT_KIT_MANAGED version=1.4.0
+interface:
+  display_name: "Coding Agent: Review Feature"
+  short_description: "Review implementation against its design"
+  default_prompt: "Use $coding-agent-review-feature to review the completed feature against its approved design."

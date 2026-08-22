@@ -1,9 +1,8 @@
 # Shared Workflows
 
-These files are the behavior contracts shared by Codex, opencode, Google
-Antigravity, and Claude. Platform files adapt the contracts to each tool's
-native paths, invocation syntax, and task mechanism.
+These files define the behavior shared by Codex, OpenCode, Google Antigravity,
+and Claude. Canonical skill templates live in `../skills/`; generated platform
+copies adapt only names, paths, invocation syntax, and presentation metadata.
 
-When a workflow changes, update the shared contract first, then synchronize the
-platform skill copies and verify that no platform introduces a conflicting
-rule.
+Change shared behavior here and in the canonical template first, then run the
+skill generator. Do not edit generated platform skills directly.

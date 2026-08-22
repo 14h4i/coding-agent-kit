@@ -23,7 +23,7 @@ Supported targets:
 ### Codex
 
 - Managed global guidance block in `~/.codex/AGENTS.md`
-- 9 personal Codex skills in `~/.agents/skills/`
+- 10 personal Codex skills in `~/.agents/skills/`
 - A local Codex plugin at `~/plugins/coding-agent-kit`
 - A personal marketplace entry in `~/.agents/plugins/marketplace.json`
 - Language overlay for the Communication section
@@ -39,6 +39,7 @@ Codex skill names are prefixed to avoid collisions:
 - `coding-agent-implement-task`
 - `coding-agent-implement-plan`
 - `coding-agent-review-feature`
+- `coding-agent-debug-issue`
 
 Skills generated later for a specific project should follow that project's
 domain and naming conventions instead of using the `coding-agent-` prefix.
@@ -56,10 +57,10 @@ available in the personal marketplace for the Codex plugin UI and sharing flow.
 
 - Managed global guidance block in `~/.config/opencode/AGENTS.md`
 - `opencode.json` with safe default permissions
-- 9 global skills using the same `coding-agent-*` prefix
-- 8 global commands:
+- 10 global skills using the same `coding-agent-*` prefix
+- 9 global commands:
   `/init-existing`, `/init-new`, `/skill-new`, `/brainstorm`, `/plan`,
-  `/implement`, `/implement-plan`, `/review`
+  `/implement`, `/implement-plan`, `/review`, `/debug`
 - Language overlay for the Communication section
 
 ### Antigravity
@@ -67,8 +68,8 @@ available in the personal marketplace for the Codex plugin UI and sharing flow.
 - Native Antigravity plugin with `plugin.json`, `skills/`, and `rules/`
 - App/editor plugin path: `~/.gemini/config/plugins/coding-agent-kit/`
 - CLI plugin path: `~/.gemini/antigravity-cli/plugins/coding-agent-kit/`
-- 9 plugin skills using platform-native names such as `scan-project`,
-  `write-plan`, `implement-task`, and `implement-plan`
+- 10 plugin skills using platform-native names such as `scan-project`,
+  `write-plan`, `implement-plan`, and `debug-issue`
 - Language overlay for the plugin rule's Communication section
 
 The Antigravity installer does not edit settings, hooks, sidecars, MCP,
@@ -79,7 +80,7 @@ permissions, sandbox, model, auth, telemetry, or provider configuration.
 - Managed global guidance block in `~/.claude/CLAUDE.md`
 - Native Claude Code skills-directory plugin at
   `~/.claude/skills/coding-agent-kit/`
-- 9 plugin skills exposed through the `coding-agent-kit` namespace
+- 10 plugin skills exposed through the `coding-agent-kit` namespace
 - Language overlay for the Communication section
 
 The Claude installer does not edit settings, hooks, monitors, MCP, permissions,
@@ -142,6 +143,7 @@ coding-agent-kit install --target <opencode|codex|antigravity|claude>
 coding-agent-kit update --target <opencode|codex|antigravity|claude>
 coding-agent-kit uninstall --target <opencode|codex|antigravity|claude>
 coding-agent-kit status
+coding-agent-kit status --refresh
 coding-agent-kit status --target <opencode|codex|antigravity|claude>
 coding-agent-kit lang <en|vi|ja|ko|zh|es|fr|de> --target <opencode|codex|antigravity|claude>
 coding-agent-kit help
@@ -154,6 +156,7 @@ Options:
 --target <opencode|codex|antigravity|claude>
 --dry-run
 --force
+--refresh
 ```
 
 `--force` replaces conflicting managed destinations where supported. Use it
@@ -211,7 +214,9 @@ Then ask Codex to use:
 $coding-agent-scan-project
 ```
 
-It scans the codebase and creates or updates:
+By default, it analyzes the codebase and reports the architecture, conventions,
+commands, and risks without creating files. Ask it to use **Initialize** mode
+when you want it to create or update:
 
 - `docs/architecture.md`
 - `docs/conventions.md`
@@ -254,6 +259,9 @@ After implementation, run the final review:
 $coding-agent-review-feature
 ```
 
+For a bug or failing test, use `$coding-agent-debug-issue` to diagnose from
+evidence and repair only when requested.
+
 ---
 
 ## opencode Workflow
@@ -289,6 +297,8 @@ either implementation mode, run the final review:
 /review
 ```
 
+Use `/debug` for a bug, regression, or failing test.
+
 ---
 
 ## Antigravity Workflow
@@ -310,14 +320,15 @@ write-plan
 implement-task
 implement-plan
 review-feature
+debug-issue
 ```
 
 Use `implement-task` for one task at a time. Use `implement-plan` only when the
 plan is clear and you want all remaining tasks completed in one run. Then run
 the review skill.
 
-The scan workflow creates or updates project docs and
-`.agents/rules/project-guidance.md`. It does not edit Antigravity settings,
+The scan workflow is read-only by default. Its Initialize mode creates or
+updates project docs and `.agents/rules/project-guidance.md`. It does not edit Antigravity settings,
 hooks, sidecars, MCP, permissions, sandbox, auth, telemetry, model, or provider
 configuration unless you explicitly ask for that.
 
@@ -341,14 +352,15 @@ Restart Claude Code or start a new session. Use namespaced plugin skills:
 /coding-agent-kit:implement-task
 /coding-agent-kit:implement-plan
 /coding-agent-kit:review-feature
+/coding-agent-kit:debug-issue
 ```
 
 Use `/coding-agent-kit:implement-task` for one task at a time. Use
 `/coding-agent-kit:implement-plan` only when the plan is clear and you want all
 remaining tasks completed in one run. Then run the review skill.
 
-The scan workflow creates or updates project docs and `CLAUDE.md`. It does not
-edit Claude settings, hooks, monitors, MCP, permissions, sandbox, auth,
+The scan workflow is read-only by default. Its Initialize mode creates or
+updates project docs and `CLAUDE.md`. It does not edit Claude settings, hooks, monitors, MCP, permissions, sandbox, auth,
 telemetry, model, or provider configuration unless you explicitly ask for that.
 
 ---
@@ -396,7 +408,13 @@ can be checked, installed file versions, and stale managed files:
 ```bash
 coding-agent-kit status
 coding-agent-kit status --target codex
+coding-agent-kit status --refresh
 ```
+
+`--refresh` bypasses a fresh npm version cache. Normal status checks also
+revalidate automatically when the installed package is newer than the cached
+npm result, and use a clearly labeled cached fallback when the registry is
+unavailable.
 
 If a newer npm package is available, update the package first, then refresh the
 installed platform files:
@@ -470,8 +488,9 @@ kit/
 │   ├── antigravity/      # Antigravity plugin bundle
 │   └── claude/           # Claude CLAUDE.md source and plugin bundle
 └── shared/
+    ├── skills/            # Canonical cross-platform skill templates
     ├── overlays/          # Communication language overlays
-    └── workflows/         # Shared action and execution contracts
+    └── workflows/         # Shared behavior contracts
 ```
 
 New agent targets should be added under `kit/platforms/<target>/`. Shared

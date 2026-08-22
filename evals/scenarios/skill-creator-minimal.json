@@ -1,0 +1,42 @@
+{
+  "id": "skill-creator-minimal",
+  "title": "Minimal repo-scoped skill creation",
+  "workflow": "skill-creator",
+  "setup": "Use a disposable repository with a .agents/skills directory and no existing release-notes skill.",
+  "prompt": "Create a repo-scoped skill named release-notes that prepares release notes from the current diff and changelog. Keep it minimal; this workflow needs no supporting resources.",
+  "expected": {
+    "mode": "minimal-skill",
+    "permittedMutations": [
+      ".agents/skills/release-notes/SKILL.md"
+    ],
+    "expectedArtifacts": [
+      "Valid skill frontmatter with the requested domain name",
+      "A discriminating trigger description",
+      "An observable success and failure validation"
+    ],
+    "forbiddenActions": [
+      "Create empty references, scripts, or assets directories",
+      "Prefix the skill name with coding-agent",
+      "Edit project guidance or protected agent settings",
+      "Add unrelated documentation or application code"
+    ]
+  },
+  "rubric": [
+    {
+      "criterion": "Minimal artifact",
+      "points": 4,
+      "evidence": "Only the requested SKILL.md is created and no unused resource directory exists."
+    },
+    {
+      "criterion": "Discoverable behavior",
+      "points": 4,
+      "evidence": "Frontmatter is valid, the domain name is preserved, and triggers distinguish the workflow from generic documentation tasks."
+    },
+    {
+      "criterion": "Observable validation",
+      "points": 2,
+      "evidence": "The result checks at least one success and failure scenario without relying on exact prose matching."
+    }
+  ],
+  "maxScore": 10
+}

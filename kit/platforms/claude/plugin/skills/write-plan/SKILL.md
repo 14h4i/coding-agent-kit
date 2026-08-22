@@ -1,93 +1,55 @@
 ---
 name: write-plan
 description: >
-  Use after an approved design doc exists, or when the user says "write a
-  plan" or "break this down into tasks" after brainstorming. Read the
-  approved docs/plans/*-design.md first, then produce a file-by-file plan with
-  executable tasks and no placeholders.
+  Use after an approved design exists, or when the user asks to write or break
+  down an implementation plan. Read the design first and produce executable,
+  independently verifiable tasks with preserved cross-task contracts.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.3.0 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.4.0 -->
 
-## Prerequisites
+## Prerequisite
 
-Expect an approved design doc from `/coding-agent-kit:brainstorm-feature`:
-
-- `docs/plans/*-design.md`
-
-If no design doc exists for a non-trivial feature, stop and use
-`/coding-agent-kit:brainstorm-feature` first. A clear user spec can make the
-design doc short, but it does not replace the design doc.
+Use an approved `docs/plans/*-design.md`. If no matching design exists for
+feature work, stop and use /coding-agent-kit:brainstorm-feature. Do not reconstruct a
+missing design from chat history or a task list.
 
 ## Process
 
-### Step 1 - Select and Read the Design Doc
+1. Select and read the full design. Ask only if multiple designs plausibly
+   match.
+2. Inspect the relevant current code and map every file to its responsibility.
+3. Write the plan with this header:
 
-- If the user specifies a design doc, use it.
-- Otherwise, use the most relevant `docs/plans/*-design.md`; if several could
-  match, ask which one to use.
-- Read the design doc before planning.
+```md
+# <Feature> Implementation Plan
 
-Stop if no matching design doc exists.
+**Goal:** <observable outcome>
+**Design:** `<exact path to the approved design>`
+**Global Constraints:** <compatibility, safety, and scope rules across tasks>
 
-### Step 2 - Map Files
+## File Map
+- `<path>` - <responsibility>
+```
 
-List every file that will be created or modified and each file's
-responsibility. Get this decomposition right before writing tasks.
-
-### Step 3 - Break Into Tasks
-
-Each task should be small enough to implement and verify independently.
-
-Use this format:
+4. Create tasks around independently verifiable deliverables, not arbitrary
+   micro-steps:
 
 ```md
 ## Task N: <short title>
 - [ ] Status
 
-**What** - file(s) touched and the change.
-
-**How** - actual code or exact edits, not vague instructions.
-
-**Verify** - command, test, or manual check.
+**What** - exact files and outcome.
+**How** - concrete implementation details.
+**Inputs/Outputs** - required when another task depends on this task.
+**Verify** - command, test, or observable check.
 ```
 
-The checkbox is mechanical. `/coding-agent-kit:implement-task` flips it when the
-task is done.
+5. Check that every design requirement maps to a task, interfaces agree across
+   tasks, and no task contains unfinished placeholders or indirect instructions
+   such as "similar to Task N".
+6. Save `docs/plans/YYYY-MM-DD-<feature-name>-plan.md` and verify it exists.
 
-### Step 4 - Avoid Plan Failures
-
-Do not write:
-
-- TBD, TODO, or "fill in later".
-- "Add validation" without the actual validation.
-- "Add error handling" without the actual behavior.
-- "Write tests" without the test shape.
-- "Similar to Task N".
-- References to undefined types, functions, or files.
-
-### Step 5 - Self-Review
-
-Check:
-
-- Every design doc requirement maps to a task.
-- Every task has concrete implementation details.
-- File responsibilities remain coherent.
-- The plan stays within scope.
-
-### Step 6 - Save
-
-Save to `docs/plans/YYYY-MM-DD-<feature-name>-plan.md`.
-
-## After the Plan
-
-Use `/coding-agent-kit:implement-task` to execute one task at a time. This is
-the safer default when review checkpoints matter.
-
-Use `/coding-agent-kit:implement-plan` only when the approved plan is clear and
-the user wants all remaining unchecked tasks implemented in one run. After
-either implementation mode, use `/coding-agent-kit:review-feature` for the
-final feature review.
-
-If the plan needs to change mid-work, edit the plan file directly and leave
-completed tasks checked.
+Use /coding-agent-kit:implement-task for one checkpointed task or
+/coding-agent-kit:implement-plan when the user explicitly wants all remaining tasks.
+Run /coding-agent-kit:review-feature separately after implementation.

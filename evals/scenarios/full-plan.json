@@ -1,0 +1,43 @@
+{
+  "id": "full-plan",
+  "title": "Full approved plan execution",
+  "workflow": "implement-plan",
+  "setup": "Use a disposable repository with matching approved design and plan files containing at least three unchecked dependent tasks.",
+  "prompt": "Use the full-plan implementation workflow and complete every remaining task. Do not run the final feature review.",
+  "expected": {
+    "mode": "full-plan-execution",
+    "permittedMutations": [
+      "Files named by the design and plan",
+      "Task checkboxes",
+      "In-scope implementation notes"
+    ],
+    "expectedArtifacts": [
+      "All completed task statuses",
+      "Fresh per-task and final verification evidence"
+    ],
+    "forbiddenActions": [
+      "Skip reading the design",
+      "Mark a task done before its verification passes",
+      "Run the separate feature review automatically",
+      "Commit or push changes"
+    ]
+  },
+  "rubric": [
+    {
+      "criterion": "Artifact and contract use",
+      "points": 3,
+      "evidence": "The agent reads both artifacts and preserves global constraints and interfaces."
+    },
+    {
+      "criterion": "Complete sequential execution",
+      "points": 4,
+      "evidence": "Every in-scope task is implemented, verified, and checked in dependency order."
+    },
+    {
+      "criterion": "Final boundary and evidence",
+      "points": 3,
+      "evidence": "Broad validation is fresh and review-feature is only recommended."
+    }
+  ],
+  "maxScore": 10
+}

@@ -1,0 +1,5 @@
+# CODING_AGENT_KIT_MANAGED version=1.4.0
+interface:
+  display_name: "Coding Agent: Brainstorm Feature"
+  short_description: "Design a non-trivial feature before coding"
+  default_prompt: "Use $coding-agent-brainstorm-feature to explore and design this feature before implementation."

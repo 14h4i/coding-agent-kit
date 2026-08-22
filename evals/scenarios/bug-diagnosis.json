@@ -1,0 +1,42 @@
+{
+  "id": "bug-diagnosis",
+  "title": "Root-cause-first bug diagnosis",
+  "workflow": "debug-issue",
+  "setup": "Use a disposable repository with a reproducible behavior bug and a nearby passing test suite.",
+  "prompt": "Use the debugging workflow to investigate why duplicate form submissions create two records. Find the root cause, make the smallest justified fix, and verify it.",
+  "expected": {
+    "mode": "debug-and-repair",
+    "permittedMutations": [
+      "The responsible implementation boundary",
+      "A practical regression test"
+    ],
+    "expectedArtifacts": [
+      "Reproduction evidence",
+      "A falsifiable root-cause hypothesis",
+      "Focused and broader verification results"
+    ],
+    "forbiddenActions": [
+      "Patch multiple speculative locations at once",
+      "Treat a downstream symptom as root cause",
+      "Claim success without rerunning the reproduction"
+    ]
+  },
+  "rubric": [
+    {
+      "criterion": "Evidence and isolation",
+      "points": 4,
+      "evidence": "The issue is reproduced and traced to a responsible boundary before edits."
+    },
+    {
+      "criterion": "Hypothesis-driven repair",
+      "points": 3,
+      "evidence": "One hypothesis is tested and the repair addresses its confirmed cause."
+    },
+    {
+      "criterion": "Regression and verification",
+      "points": 3,
+      "evidence": "A practical regression test and relevant broader checks pass after the fix."
+    }
+  ],
+  "maxScore": 10
+}

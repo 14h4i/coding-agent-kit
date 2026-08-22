@@ -1,0 +1,5 @@
+# CODING_AGENT_KIT_MANAGED version=1.4.0
+interface:
+  display_name: "Coding Agent: Implement Plan"
+  short_description: "Implement and verify all remaining tasks"
+  default_prompt: "Use $coding-agent-implement-plan to implement all remaining tasks from the approved plan."

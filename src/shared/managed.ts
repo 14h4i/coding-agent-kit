@@ -56,7 +56,8 @@ function hasMarker(path: string, marker: string): boolean {
 }
 
 function isTextFile(path: string): boolean {
-  return path.endsWith(".md") || path.endsWith(".json") || path.endsWith(".txt")
+  return path.endsWith(".md") || path.endsWith(".json") || path.endsWith(".txt") ||
+    path.endsWith(".yaml") || path.endsWith(".yml")
 }
 
 function canOverwriteDestination(

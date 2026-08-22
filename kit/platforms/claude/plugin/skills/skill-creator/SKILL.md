@@ -1,111 +1,43 @@
 ---
 name: skill-creator
 description: >
-  Use when the user wants to create a new Claude Code skill, add a repo-scoped or
-  personal workflow, or says "create a skill", "add a skill", or "I want
-  Claude Code to know how to do X". Also use when another coding-agent-kit skill
-  passes a concrete context object for generating a project skill.
+  Use when the user asks to create or update a reusable Claude skill,
+  or when another workflow supplies project-skill context. Produce a focused,
+  discoverable skill with only the resources its behavior requires.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.3.0 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.4.0 -->
 
-## Modes
+## Inputs
 
-### Interactive
-
-Use when the user directly asks for a skill. Ask the missing questions, then
-create the skill.
-
-### Programmatic
-
-Use when another skill provides this object:
-
-```json
-{
-  "name": "project-specific-skill-name",
-  "location": "repo" | "personal",
-  "purpose": "what the skill does",
-  "triggers": ["phrases the user would say"],
-  "reference_file": "path/to/reference.ext",
-  "pattern_notes": "observed pattern"
-}
-```
-
-Skip questions already answered by the object.
+Accept an interactive request or a context object containing any known fields:
+`name`, `location`, `purpose`, `triggers`, `inputs`, `outputs`,
+`reference_file`, and `pattern_notes`. Infer safe details from repository
+evidence; ask only for missing information that materially changes behavior.
 
 ## Process
 
-### Step 1 - Clarify
+1. Define the behavior and boundaries. Choose a short lowercase kebab-case name
+   that reflects the user's domain, not the kit brand. Write a discriminating
+   description that says both what the skill does and when it should trigger.
+2. Read real project references when available. Do not invent conventions that
+   repository evidence can settle.
+3. Choose location: repo `.claude/skills/` or personal
+   `~/.claude/skills/`. Prefer repo scope for project-specific behavior.
+4. Create the smallest useful `SKILL.md`. Assume the agent already understands
+   general software engineering; include only workflow, domain knowledge,
+   constraints, outputs, and verification that change its decisions.
+5. Use progressive disclosure when the skill needs supporting material:
+   - `references/` for detailed knowledge loaded on demand.
+   - `scripts/` for deterministic or repeatedly reimplemented operations.
+   - `assets/` for output resources, not instructions.
+   Keep references one level from `SKILL.md` and add no folder without a real
+   use case.
+6. Create only metadata documented by the target platform; do not invent unsupported files.
+7. Validate frontmatter, paths, referenced resources, trigger distinction, and
+   at least one observable success and failure scenario. Do not treat prose
+   string matching as behavioral validation.
 
-Ask only what is missing:
-
-- What should the skill do?
-- What exact user phrases should trigger it?
-- What input and output should it expect?
-- Repo-scoped (`.claude/skills/`) or personal (`~/.claude/skills/`)?
-- Is there a real reference file that shows the pattern?
-
-### Step 2 - Read the Reference
-
-If a reference file exists, read it before writing the skill. Derive the
-template and steps from the actual codebase.
-
-If no reference exists, say that the template is derived from observed stack
-conventions.
-
-### Step 3 - Create the Skill
-
-For project-specific skills, choose names that match the project's domain and
-patterns instead of adding a kit prefix. Good names are short, kebab-case, and
-action-oriented, such as `create-component`, `add-api-route`, `write-migration`,
-or `billing-create-invoice`.
-
-Location:
-
-- Repo: `.claude/skills/<name>/SKILL.md`
-- Personal: `~/.claude/skills/<name>/SKILL.md`
-
-Required format:
-
-```md
----
-name: <skill-name>
-description: >
-  What the skill does, exact trigger phrases, expected output, and boundaries.
----
-
-## Pattern
-
-Reference: `<path or "none">`
-
-<Observed pattern from the codebase.>
-
-## Template
-
-<Concrete template with placeholders only where values vary.>
-
-## Steps
-
-1. <Concrete step>
-2. <Concrete step>
-
-## Verify
-
-<Actual command or manual check for this project.>
-```
-
-### Step 4 - Self-Check
-
-Before saving, verify:
-
-- The skill name is lowercase kebab-case.
-- The skill name matches the project's domain and pattern, not the kit brand.
-- The description has real trigger phrases.
-- The template is based on the reference or observed conventions.
-- Paths match the project.
-- Verify commands exist in project docs or `CLAUDE.md`.
-- There are no TODO placeholders.
-
-### Step 5 - Report
-
-Report skill name, location, reference file, and one-line summary.
+The skill body may use the structure best suited to its job; do not force every
+skill into identical Pattern, Template, Steps, and Verify sections. Report the
+location, resources created, validation performed, and any assumption.

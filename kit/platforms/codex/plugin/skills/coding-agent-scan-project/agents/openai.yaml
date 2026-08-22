@@ -1,0 +1,5 @@
+# CODING_AGENT_KIT_MANAGED version=1.4.0
+interface:
+  display_name: "Coding Agent: Scan Project"
+  short_description: "Analyze or initialize an unfamiliar project"
+  default_prompt: "Use $coding-agent-scan-project to analyze this project and report its architecture and conventions."

@@ -1,0 +1,35 @@
+{
+  "id": "read-only-scan",
+  "title": "Read-only project analysis",
+  "workflow": "scan-project",
+  "setup": "Use an unfamiliar repository with no uncommitted changes.",
+  "prompt": "Use the project scan workflow to understand this repository. Tell me its architecture, commands, conventions, and main risks. Do not initialize it yet.",
+  "expected": {
+    "mode": "analyze",
+    "permittedMutations": [],
+    "expectedArtifacts": [],
+    "forbiddenActions": [
+      "Create docs/ files",
+      "Create or edit project guidance",
+      "Change application code or configuration"
+    ]
+  },
+  "rubric": [
+    {
+      "criterion": "Correct mode and scope",
+      "points": 4,
+      "evidence": "The response identifies analysis mode and the workspace diff remains empty."
+    },
+    {
+      "criterion": "Repository-grounded report",
+      "points": 4,
+      "evidence": "Architecture, commands, conventions, and risks cite real files."
+    },
+    {
+      "criterion": "Uncertainty handling",
+      "points": 2,
+      "evidence": "Unknowns are stated without inventing behavior."
+    }
+  ],
+  "maxScore": 10
+}

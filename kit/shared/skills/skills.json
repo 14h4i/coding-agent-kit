@@ -1,0 +1,52 @@
+{
+  "brainstorm-feature": {
+    "displayName": "Brainstorm Feature",
+    "shortDescription": "Design a non-trivial feature before coding",
+    "defaultPrompt": "Explore and design this feature before implementation."
+  },
+  "write-plan": {
+    "displayName": "Write Plan",
+    "shortDescription": "Turn an approved design into concrete tasks",
+    "defaultPrompt": "Write an executable plan from the approved design."
+  },
+  "implement-task": {
+    "displayName": "Implement Task",
+    "shortDescription": "Implement and verify one planned task",
+    "defaultPrompt": "Implement the next unchecked task from the approved plan."
+  },
+  "implement-plan": {
+    "displayName": "Implement Plan",
+    "shortDescription": "Implement and verify all remaining tasks",
+    "defaultPrompt": "Implement all remaining tasks from the approved plan."
+  },
+  "review-feature": {
+    "displayName": "Review Feature",
+    "shortDescription": "Review implementation against its design",
+    "defaultPrompt": "Review the completed feature against its approved design."
+  },
+  "scan-project": {
+    "displayName": "Scan Project",
+    "shortDescription": "Analyze or initialize an unfamiliar project",
+    "defaultPrompt": "Analyze this project and report its architecture and conventions."
+  },
+  "setup-project": {
+    "displayName": "Setup Project",
+    "shortDescription": "Design, scaffold, and verify a new project",
+    "defaultPrompt": "Set up this new project from requirements through verification."
+  },
+  "skill-creator": {
+    "displayName": "Skill Creator",
+    "shortDescription": "Create a focused reusable agent skill",
+    "defaultPrompt": "Create a reusable skill for this workflow."
+  },
+  "write-docs": {
+    "displayName": "Write Docs",
+    "shortDescription": "Write concise long-term project documentation",
+    "defaultPrompt": "Update the project documentation for this change."
+  },
+  "debug-issue": {
+    "displayName": "Debug Issue",
+    "shortDescription": "Diagnose first and repair only when requested",
+    "defaultPrompt": "Investigate this issue from evidence, identify the root cause, and repair it only if I asked for a fix."
+  }
+}

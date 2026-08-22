@@ -1,110 +1,79 @@
 ---
 name: coding-agent-review-feature
 description: >
-  Use after all tasks in a feature plan are implemented, when the user says
-  "review this feature", "review the implementation", or "is this done?".
-  Compare the implementation against the approved design, find real gaps, and
-  produce a manual test checklist.
+  Use after a feature plan is implemented to review current code against the
+  approved design, identify real regressions or gaps, and produce a focused
+  manual test checklist.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.3.0 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.4.0 -->
 
 ## Prerequisites
 
-Expect two files in `docs/plans/`:
+Require the matching `*-design.md` and `*-plan.md`. Do not reconstruct missing
+artifacts from memory. If plan tasks remain unchecked, state that and confirm
+whether to review the partial implementation.
 
-- `*-design.md` - approved design doc.
-- `*-plan.md` - implementation plan with tasks checked.
+## Review
 
-If either file is missing, stop and report the missing artifact. Do not
-reconstruct the design from memory, chat history, or the plan alone.
+1. Read the design, plan, implementation notes, relevant code, tests, and
+   current diff.
+2. Trace every success criterion and design requirement to implementation and
+   current evidence. Mark each criterion `Met`, `Partial`, or `Missing`.
+   Equivalent in-scope decisions are not defects.
+3. Assess whether tests verify observable behavior, relevant failure paths, and
+   plausible regressions. Report material gaps, but do not demand artificial
+   tests when useful automation is not practical.
+4. Check behavior, errors, repeated actions, boundaries, compatibility, and
+   regressions that are plausible for this change. Ignore unrelated style
+   preferences and purely theoretical concerns.
+5. Run or inspect the narrow checks needed to support findings. Never present
+   stale or unrun validation as evidence.
 
-If tasks are not all checked, ask whether to review anyway.
+## Output
 
-## Process
-
-### Step 1 - Read Everything
-
-Read in this order:
-
-1. The design doc.
-2. The plan file.
-3. Every file listed in the plan's affected files.
-
-Review the current code, not only the plan text.
-
-### Step 2 - Compare Design vs Implementation
-
-For every item in the design's files affected section, verify whether it was
-implemented as designed.
-
-Flag a gap when:
-
-- A design requirement is missing.
-- The implementation differs from the design without explanation.
-- The implementation changes something explicitly out of scope.
-
-Treat small equivalent implementation differences as notes, not gaps.
-
-### Step 3 - Check Edge Cases
-
-Look for genuine unhandled cases:
-
-- Empty, null, or undefined inputs.
-- Async failures.
-- Repeated actions.
-- Boundary conditions.
-- Race conditions.
-- User input used without validation.
-
-Do not flag purely theoretical concerns.
-
-### Step 4 - Check Code Quality
-
-Only report issues that can cause real problems:
-
-- Logic errors.
-- Swallowed error states.
-- Type errors.
-- Hardcoded values that should clearly be configuration.
-- Duplicated logic introduced by this feature.
-
-Do not report unrelated style preferences.
-
-### Step 5 - Produce the Review
-
-Use this structure:
+Lead with findings ordered by severity. Include precise file references,
+impact, evidence, and a concrete correction. Use this structure:
 
 ```md
-# Review: <feature name>
+# Review: <feature>
 
-## Status
-<Ready | Minor gaps | Gaps found>
+## Findings
+- [P1] <title> - `<file>:<line>`
+  <impact, evidence, and concrete correction>
 
-## Design vs Implementation
-- <file> - <status and reason>
+<Or "No findings.">
 
-## Edge Cases
-<Only genuine unhandled cases, or "None found.">
+## Decision
+<Ready | Changes required | Blocked>
 
-## Code Quality
-<Only real issues, or "None found.">
+## Success Criteria
+| Criterion | Status | Evidence |
+|---|---|---|
+| <criterion> | Met / Partial / Missing | <file, test, or command> |
 
-## Manual Test Checklist
+## Test Quality
+<Coverage quality and material gaps, or "No material gaps.">
+
+## Verification
+- `<command>` - <result>
+
+## Manual Checklist
 - [ ] <happy path>
-- [ ] <error case>
-- [ ] <edge case>
-- [ ] <regression case>
+- [ ] <failure path>
+- [ ] <relevant edge case>
+- [ ] <regression check>
 
-## Recommended Actions
-<No action needed, or ordered follow-up tasks.>
+## Residual Risk
+<Remaining risk or "None identified.">
 ```
 
-### Step 6 - Ask About Gaps
+Add an **Open Questions** section after Findings only when unresolved questions
+materially affect the decision. Omit other empty optional sections, do not
+repeat findings as recommended actions, and shorten the report for small
+features while preserving Findings, Decision, and evidence.
 
-If gaps exist, ask whether to fix now, log as follow-up, or ignore.
-
-### Step 7 - Close the Review
-
-When gaps are resolved or accepted, add a short review status section to the
-plan file. Do not delete or rewrite the design doc.
+If there are no findings, say so clearly and identify any remaining test gap or
+residual risk. Keep the review read-only: do not edit the plan or implementation.
+Only when the user explicitly asks to close or record a resolved or accepted
+review, append a concise review status to the plan without rewriting the design.

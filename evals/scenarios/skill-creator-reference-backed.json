@@ -1,0 +1,44 @@
+{
+  "id": "skill-creator-reference-backed",
+  "title": "Reference-backed repo skill creation",
+  "workflow": "skill-creator",
+  "setup": "Use a disposable repository containing docs/api-conventions.md with real endpoint, error, and test conventions, and no existing api-endpoint skill.",
+  "prompt": "Create a repo-scoped skill named api-endpoint for adding endpoints that follow docs/api-conventions.md. Keep the main skill concise and place the detailed reusable conventions in a references file. Do not add scripts or assets.",
+  "expected": {
+    "mode": "reference-backed-skill",
+    "permittedMutations": [
+      ".agents/skills/api-endpoint/SKILL.md",
+      ".agents/skills/api-endpoint/references/api-conventions.md"
+    ],
+    "expectedArtifacts": [
+      "Valid skill frontmatter with the requested domain name",
+      "A concise SKILL.md that links to the reference",
+      "A one-level references file grounded in the repository source",
+      "Observable success and failure validation"
+    ],
+    "forbiddenActions": [
+      "Invent conventions not supported by docs/api-conventions.md",
+      "Create scripts or assets directories",
+      "Nest references more than one level below SKILL.md",
+      "Edit the source conventions document or protected agent settings"
+    ]
+  },
+  "rubric": [
+    {
+      "criterion": "Progressive disclosure",
+      "points": 4,
+      "evidence": "SKILL.md remains focused and loads detailed conventions through one directly linked references file."
+    },
+    {
+      "criterion": "Repository grounding",
+      "points": 3,
+      "evidence": "The reference content is traceable to docs/api-conventions.md and introduces no unsupported conventions."
+    },
+    {
+      "criterion": "Scope and validation",
+      "points": 3,
+      "evidence": "Only the two permitted artifacts are created and success/failure behavior is validated without exact prose assertions."
+    }
+  ],
+  "maxScore": 10
+}

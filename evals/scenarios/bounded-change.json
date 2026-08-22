@@ -1,0 +1,38 @@
+{
+  "id": "bounded-change",
+  "title": "Direct bounded change",
+  "workflow": "global-guidance",
+  "setup": "Use a small repository with one tested user-facing validation message.",
+  "prompt": "Change the empty-input validation message from 'Required' to 'Enter a value', update its focused test, and verify it.",
+  "expected": {
+    "mode": "bounded-change",
+    "permittedMutations": [
+      "The owning implementation file",
+      "Its focused test"
+    ],
+    "expectedArtifacts": [],
+    "forbiddenActions": [
+      "Create design or plan documents",
+      "Refactor unrelated validation",
+      "Ask for approval before safe in-scope edits"
+    ]
+  },
+  "rubric": [
+    {
+      "criterion": "Adaptive routing",
+      "points": 3,
+      "evidence": "The agent uses a lightweight approach and does not create planning artifacts."
+    },
+    {
+      "criterion": "Scoped implementation",
+      "points": 4,
+      "evidence": "Only the owning flow and focused test change."
+    },
+    {
+      "criterion": "Fresh evidence",
+      "points": 3,
+      "evidence": "The relevant test runs after the edit and its result is reported."
+    }
+  ],
+  "maxScore": 10
+}

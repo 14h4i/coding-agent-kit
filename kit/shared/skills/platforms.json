@@ -1,0 +1,47 @@
+{
+  "codex": {
+    "label": "Codex",
+    "skillPrefix": "coding-agent-",
+    "output": "kit/platforms/codex/plugin/skills",
+    "invocationPrefix": "$",
+    "projectGuidance": "AGENTS.md",
+    "projectSkills": ".agents/skills/",
+    "personalSkills": "~/.agents/skills/",
+    "protectedSettings": ".codex/config.toml",
+    "codexMetadata": true
+  },
+  "opencode": {
+    "label": "OpenCode",
+    "skillPrefix": "coding-agent-",
+    "output": "kit/platforms/opencode/skills",
+    "invocationPrefix": "",
+    "projectGuidance": "AGENTS.md",
+    "projectSkills": ".opencode/skills/",
+    "personalSkills": "~/.config/opencode/skills/",
+    "protectedSettings": ".opencode/opencode.json",
+    "codexMetadata": false
+  },
+  "antigravity": {
+    "label": "Antigravity",
+    "skillPrefix": "",
+    "output": "kit/platforms/antigravity/plugin/skills",
+    "invocationPrefix": "the `",
+    "invocationSuffix": "` skill from this plugin",
+    "projectGuidance": ".agents/rules/project-guidance.md",
+    "projectSkills": ".agents/skills/",
+    "personalSkills": "~/.gemini/config/skills/ or ~/.gemini/antigravity-cli/skills/",
+    "protectedSettings": "Antigravity settings, hooks, sidecars, or MCP configuration",
+    "codexMetadata": false
+  },
+  "claude": {
+    "label": "Claude",
+    "skillPrefix": "",
+    "output": "kit/platforms/claude/plugin/skills",
+    "invocationPrefix": "/coding-agent-kit:",
+    "projectGuidance": "CLAUDE.md",
+    "projectSkills": ".claude/skills/",
+    "personalSkills": "~/.claude/skills/",
+    "protectedSettings": ".claude/settings.json, .claude/settings.local.json, or .mcp.json",
+    "codexMetadata": false
+  }
+}

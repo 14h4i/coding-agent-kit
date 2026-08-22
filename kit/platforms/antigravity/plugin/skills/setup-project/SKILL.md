@@ -1,55 +1,28 @@
 ---
 name: setup-project
 description: >
-  Use when starting a brand new project in Antigravity - when the user says "create
-  a new project", "init project", or "start a new project". Gather
-  requirements, propose a stack and structure, wait for confirmation, then
-  scaffold and verify the project.
+  Use when starting a new project in Antigravity. Gather requirements,
+  approve a stack and structure, scaffold only after approval, initialize
+  project guidance, and verify the result.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.3.0 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.4.0 -->
 
 ## Process
 
-### Step 1 - Gather Requirements
+1. Inspect the destination and ask only for requirements that cannot be
+   inferred: product goal, users, required capabilities, deployment context,
+   and material constraints.
+2. Propose the smallest suitable stack, structure, core data or request flow,
+   commands, and testing approach. State tradeoffs and wait for approval before
+   creating files or running scaffolding generators.
+3. Scaffold with the ecosystem's standard tool when appropriate. Avoid extras
+   outside the approved scope and do not initialize Git or external services
+   unless explicitly requested.
+4. Invoke the `scan-project` skill from this plugin in **Initialize** mode to create concise docs,
+   `.agents/rules/project-guidance.md`, and any separately approved project skills.
+5. Run relevant build, typecheck, lint, tests, or a focused smoke check. Report
+   the commands, results, changed files, and any missing external prerequisite.
 
-Ask only for requirements that cannot be inferred. Batch independent questions
-when that is clearer:
-
-1. What is the goal of the project?
-2. Preferred stack, if any?
-3. Expected scale: personal, small team, or production?
-4. Special requirements such as auth, realtime, offline, mobile, or payments?
-5. Current priority and timeline?
-
-### Step 2 - Plan
-
-Present:
-
-- Suggested stack and why.
-- Expected directory structure.
-- Setup steps in order.
-- Files and commands that will be created or run.
-- Assumptions and out-of-scope items.
-
-Wait for confirmation before creating files.
-
-### Step 3 - Scaffold
-
-After confirmation:
-
-1. Use the official scaffold tool for the chosen stack when available.
-2. Install only required dependencies.
-3. Set up lint, formatter, typecheck, and tests when appropriate.
-4. Avoid changing deploy, CI/CD, Docker, secrets, or auth config without
-   explicit approval.
-
-### Step 4 - Initialize Project Guidance
-
-Use the `scan-project` skill from this plugin to create docs, project Antigravity rules, and any
-approved repo-scoped skills.
-
-### Step 5 - Verify
-
-Run the project's build, test, lint, or dev checks that make sense for the
-newly scaffolded project. Report any command that cannot run and why.
+Confirm before destructive actions, external writes, protected configuration,
+credentials, purchases, or material scope expansion.

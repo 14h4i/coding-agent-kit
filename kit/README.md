@@ -36,6 +36,10 @@ kit/
 │           │   └── plugin.json
 │           └── skills/
 └── shared/
+    ├── skills/
+    │   ├── platforms.json
+    │   ├── skills.json
+    │   └── <workflow>/SKILL.md.template
     ├── overlays/
     │   ├── vi/communication.md
     │   ├── ja/communication.md
@@ -46,8 +50,10 @@ kit/
     │   └── de/communication.md
     └── workflows/
         ├── autonomy.md
+        ├── design-contract.md
         ├── execution-contract.md
-        └── feature-lifecycle.md
+        ├── feature-lifecycle.md
+        └── verification.md
 ```
 
 ---
@@ -57,9 +63,9 @@ kit/
 Each platform owns its installable files under `kit/platforms/<target>/`.
 
 Shared resources live under `kit/shared/` only when they are genuinely reused
-by more than one platform. This includes Communication overlays and the
-action, execution, and feature-lifecycle contracts. Platform skill files adapt
-those contracts to native paths and invocation syntax.
+by more than one platform. Canonical skill templates are rendered by
+`scripts/generate-skills.mjs`; committed platform copies adapt names, paths,
+invocation syntax, and Codex presentation metadata.
 
 ---
 
@@ -75,6 +81,7 @@ Examples:
 - `coding-agent-implement-task`
 - `coding-agent-implement-plan`
 - `coding-agent-review-feature`
+- `coding-agent-debug-issue`
 
 Claude and Antigravity plugin skills use shorter names such as `scan-project`
 `write-plan`, and `implement-plan` because the plugin namespace already

@@ -1,0 +1,5 @@
+# CODING_AGENT_KIT_MANAGED version=1.4.0
+interface:
+  display_name: "Coding Agent: Implement Task"
+  short_description: "Implement and verify one planned task"
+  default_prompt: "Use $coding-agent-implement-task to implement the next unchecked task from the approved plan."

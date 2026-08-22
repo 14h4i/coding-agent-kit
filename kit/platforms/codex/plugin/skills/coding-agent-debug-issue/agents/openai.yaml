@@ -1,0 +1,5 @@
+# CODING_AGENT_KIT_MANAGED version=1.4.0
+interface:
+  display_name: "Coding Agent: Debug Issue"
+  short_description: "Diagnose first and repair only when requested"
+  default_prompt: "Use $coding-agent-debug-issue to investigate this issue from evidence, identify the root cause, and repair it only if I asked for a fix."

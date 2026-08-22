@@ -1,151 +1,79 @@
 ---
 name: coding-agent-review-feature
 description: >
-  Use after all tasks in a plan are implemented — when the user says
-  "review this feature", "review the implementation", "/review", or "is
-  this done?". Compares the implementation against the approved design doc,
-  identifies gaps, checks edge cases, and produces a manual test checklist.
-  Does NOT refactor code, merge branches, or deploy.
+  Use after a feature plan is implemented to review current code against the
+  approved design, identify real regressions or gaps, and produce a focused
+  manual test checklist.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.3.0 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.4.0 -->
 
 ## Prerequisites
 
-Expects two files in `docs/plans/`:
-- `*-design.md` — the approved design doc from `coding-agent-brainstorm-feature`
-- `*-plan.md` — the implementation plan from `coding-agent-write-plan`, all tasks checked
+Require the matching `*-design.md` and `*-plan.md`. Do not reconstruct missing
+artifacts from memory. If plan tasks remain unchecked, state that and confirm
+whether to review the partial implementation.
 
-If the user specifies a feature name or plan file, use that. Otherwise use
-the most recently modified pair in `docs/plans/`.
+## Review
 
-If either file is missing, stop and report the missing artifact. Do not
-reconstruct the design from memory, chat history, or the plan alone.
+1. Read the design, plan, implementation notes, relevant code, tests, and
+   current diff.
+2. Trace every success criterion and design requirement to implementation and
+   current evidence. Mark each criterion `Met`, `Partial`, or `Missing`.
+   Equivalent in-scope decisions are not defects.
+3. Assess whether tests verify observable behavior, relevant failure paths, and
+   plausible regressions. Report material gaps, but do not demand artificial
+   tests when useful automation is not practical.
+4. Check behavior, errors, repeated actions, boundaries, compatibility, and
+   regressions that are plausible for this change. Ignore unrelated style
+   preferences and purely theoretical concerns.
+5. Run or inspect the narrow checks needed to support findings. Never present
+   stale or unrun validation as evidence.
 
-If tasks are not all checked, say so and ask whether to review anyway or
-wait until implementation is complete.
+## Output
 
----
+Lead with findings ordered by severity. Include precise file references,
+impact, evidence, and a concrete correction. Use this structure:
 
-## Process
+```md
+# Review: <feature>
 
-### Step 1 — Read everything
+## Findings
+- [P1] <title> - `<file>:<line>`
+  <impact, evidence, and concrete correction>
 
-Read in this order:
-1. The design doc (`*-design.md`) — goal, approach, files affected, out of scope
-2. The plan file (`*-plan.md`) — all tasks and their verify steps
-3. Every file listed in the plan's "Files affected" section — read the
-   actual current content, not what the plan says it should be
+<Or "No findings.">
 
-Don't skim. The review is only as good as how thoroughly this step is done.
+## Decision
+<Ready | Changes required | Blocked>
 
-### Step 2 — Feature review (design vs implementation)
+## Success Criteria
+| Criterion | Status | Evidence |
+|---|---|---|
+| <criterion> | Met / Partial / Missing | <file, test, or command> |
 
-Compare the design doc's stated goal and approach against the actual code.
-For each item in the design's "Files affected" section, verify it was
-actually implemented as described.
+## Test Quality
+<Coverage quality and material gaps, or "No material gaps.">
 
-Flag as **gap** if:
-- Something in the design is missing from the implementation entirely
-- Something was implemented differently from the design without explanation
-- The "Out of scope" section was violated (something was changed that
-  shouldn't have been)
+## Verification
+- `<command>` - <result>
 
-Flag as **note** (not a gap) if:
-- A small implementation detail differs from the design but achieves the
-  same goal
-- Something was simplified in a reasonable way
+## Manual Checklist
+- [ ] <happy path>
+- [ ] <failure path>
+- [ ] <relevant edge case>
+- [ ] <regression check>
 
-### Step 3 — Edge case check
-
-Read the code with fresh eyes and look for cases the plan didn't cover:
-
-- What happens with empty/null/undefined inputs?
-- What happens if an async operation fails?
-- What happens if the user repeats the action twice?
-- What happens at the boundary of any loops or conditions?
-- Are there any race conditions if two things happen simultaneously?
-- Is any user input being used without validation?
-
-Only flag edge cases that are genuinely unhandled — not theoretical ones
-that don't apply to this feature's actual inputs.
-
-### Step 4 — Code quality check
-
-Look for issues that would cause real problems — not style preferences:
-
-- Any obvious logic errors?
-- Any error states that are swallowed silently?
-- Any hardcoded values that should be config or constants?
-- Any duplicated logic that was already in the codebase before this feature?
-- Any type errors or missing types (if TypeScript)?
-
-Do NOT flag:
-- Formatting or style issues (that's what lint is for)
-- Refactoring opportunities unrelated to this feature
-- Speculative "could be better" observations
-
-### Step 5 — Produce the review report
-
-Output a structured report with these sections:
-
----
-
-```markdown
-# Review: <feature name>
-
-## Status
-<One of: ✅ Ready | ⚠️ Minor gaps | ❌ Gaps found>
-
-## Design vs Implementation
-<For each item in the design's "Files affected":>
-- ✅ `<file>` — implemented as designed
-- ⚠️ `<file>` — <note: minor deviation, explain>
-- ❌ `<file>` — <gap: what's missing or wrong>
-
-## Edge Cases
-<List only genuine unhandled cases found. If none: "None found.">
-- ⚠️ <description of unhandled case and where in the code>
-
-## Code Quality
-<List only real issues found. If none: "None found.">
-- ⚠️ <file>:<line> — <specific issue>
-
-## Manual Test Checklist
-
-Run these manually before considering the feature done:
-
-- [ ] <Happy path: describe the main user action and expected result>
-- [ ] <Error case: what happens when input is wrong/empty>
-- [ ] <Edge case: boundary condition or unusual but valid input>
-- [ ] <Regression: a related existing feature that could have broken>
-- [ ] <Any case from the design doc's acceptance criteria if present>
-
-## Recommended Actions
-<If status is ✅: "No action needed — run the manual checklist above.">
-<If status is ⚠️ or ❌: list specific follow-up tasks, ordered by severity.
-  For each gap: suggest whether to fix now (critical) or log as follow-up.>
+## Residual Risk
+<Remaining risk or "None identified.">
 ```
 
----
+Add an **Open Questions** section after Findings only when unresolved questions
+materially affect the decision. Omit other empty optional sections, do not
+repeat findings as recommended actions, and shorten the report for small
+features while preserving Findings, Decision, and evidence.
 
-### Step 6 — Ask about gaps
-
-If gaps were found, ask the user:
-- Fix now → create new tasks in the plan file and use `/implement`
-- Log as follow-up → note in `docs/plans/*-design.md` under a new
-  "Follow-up" section and close the review
-- Ignore → close the review as-is
-
-Don't decide for the user. Present the options clearly.
-
-### Step 7 — Close the review
-
-Once the user decides on gaps (fix / log / ignore):
-
-- If all gaps resolved or accepted: add a closing line to the plan file:
-  ```
-  ## Review
-  Reviewed on YYYY-MM-DD. Status: <Ready | Closed with follow-ups>.
-  ```
-- Don't delete or modify the design doc — it's a historical record.
+If there are no findings, say so clearly and identify any remaining test gap or
+residual risk. Keep the review read-only: do not edit the plan or implementation.
+Only when the user explicitly asks to close or record a resolved or accepted
+review, append a concise review status to the plan without rewriting the design.

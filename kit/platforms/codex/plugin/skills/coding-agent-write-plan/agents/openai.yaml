@@ -1,0 +1,5 @@
+# CODING_AGENT_KIT_MANAGED version=1.4.0
+interface:
+  display_name: "Coding Agent: Write Plan"
+  short_description: "Turn an approved design into concrete tasks"
+  default_prompt: "Use $coding-agent-write-plan to write an executable plan from the approved design."

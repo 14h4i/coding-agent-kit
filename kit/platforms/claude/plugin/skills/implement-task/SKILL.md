@@ -1,72 +1,31 @@
 ---
 name: implement-task
 description: >
-  Use to execute the next task from an approved plan in docs/plans/, or when
-  the user says "implement this", "do task N", or "continue with the plan".
-  Implement exactly one task, verify it, mark it done, and stop for review.
+  Use to implement exactly one task from an approved plan. Read the design and
+  plan, complete the next requested task, gather fresh verification evidence,
+  mark it done, and stop at a review checkpoint.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.3.0 -->
-
-## Prerequisites
-
-Expect a plan file in `docs/plans/*-plan.md` created by
-`/coding-agent-kit:write-plan`, with tasks in this format:
-
-```md
-## Task N: <title>
-- [ ] Status
-```
-
-If no plan exists and the request is still a broad goal, use
-`/coding-agent-kit:brainstorm-feature` and `/coding-agent-kit:write-plan` first.
+<!-- CODING_AGENT_KIT_MANAGED version=1.4.0 -->
 
 ## Process
 
-### Step 1 - Find the Task
+1. Select the specified plan and task, or the first unchecked task in the most
+   relevant recent `docs/plans/*-plan.md`.
+2. Read the whole plan and its referenced design before editing. For an older
+   plan without a design pointer, locate the matching design; stop if it cannot
+   be identified reliably.
+3. Confirm the task has concrete **What**, **How**, and **Verify** sections and
+   that current repository evidence still supports its assumptions.
+4. Implement every in-scope subpart while preserving global constraints and
+   neighboring task interfaces.
+5. Resolve non-material details from repository evidence. If a ruling affects
+   later tasks, append it under `## Implementation Notes` in the plan.
+6. Run the task's verification against the current worktree. Fix in-scope
+   failures and rerun it; do not claim success from earlier evidence.
+7. Change only this task's `- [ ] Status` to `- [x] Status`, then report the
+   result, files changed, verification, and any material limitation.
 
-- If the user specifies a plan file or task number, use it.
-- Otherwise, use the most recently modified `docs/plans/*-plan.md`.
-- Find the first task with `- [ ] Status`.
-- If every task is checked, report that nothing remains.
-
-### Step 2 - Check for Drift
-
-Before editing, re-check that the task's files and assumptions still match the
-current repository. Ask only if unresolved drift materially changes the task;
-otherwise adapt within the approved scope.
-
-### Step 3 - Implement
-
-Follow the task's **How** section. Complete every in-scope subpart of the task,
-using native task tracking when available, and make only the minimal
-adjustments needed to fit the current codebase.
-
-### Step 4 - Verify
-
-Run the task's **Verify** step. If it fails, fix the issue within the task's
-scope and rerun validation. If the failure requires a wider change, stop and
-report it.
-
-### Step 5 - Mark Done and Report
-
-Change `- [ ] Status` to `- [x] Status` for that task.
-
-Report:
-
-- What changed.
-- Files changed.
-- Verification command or reason validation could not run.
-- Any note the user needs.
-
-### Step 6 - Stop
-
-Ask whether to continue with the next unchecked task. Do not automatically
-start the next task.
-
-## Notes
-
-- One task per run.
-- The current plan file is the source of truth.
-- Use `/coding-agent-kit:implement-plan` only when the user explicitly wants
-  all remaining unchecked tasks implemented in one run.
+Stop for a material scope change, unresolved product decision, protected
+configuration change, destructive or external action, or a blocker that cannot
+be solved within the task. Do not start the next task automatically.

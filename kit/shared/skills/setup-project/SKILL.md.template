@@ -1,0 +1,28 @@
+---
+name: {{SKILL_NAME}}
+description: >
+  Use when starting a new project in {{PLATFORM_NAME}}. Gather requirements,
+  approve a stack and structure, scaffold only after approval, initialize
+  project guidance, and verify the result.
+---
+
+<!-- CODING_AGENT_KIT_MANAGED version={{MANAGED_VERSION}} -->
+
+## Process
+
+1. Inspect the destination and ask only for requirements that cannot be
+   inferred: product goal, users, required capabilities, deployment context,
+   and material constraints.
+2. Propose the smallest suitable stack, structure, core data or request flow,
+   commands, and testing approach. State tradeoffs and wait for approval before
+   creating files or running scaffolding generators.
+3. Scaffold with the ecosystem's standard tool when appropriate. Avoid extras
+   outside the approved scope and do not initialize Git or external services
+   unless explicitly requested.
+4. Invoke {{INVOKE_SCAN_PROJECT}} in **Initialize** mode to create concise docs,
+   `{{PROJECT_GUIDANCE}}`, and any separately approved project skills.
+5. Run relevant build, typecheck, lint, tests, or a focused smoke check. Report
+   the commands, results, changed files, and any missing external prerequisite.
+
+Confirm before destructive actions, external writes, protected configuration,
+credentials, purchases, or material scope expansion.

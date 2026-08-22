@@ -1,44 +1,26 @@
 ---
 name: coding-agent-write-docs
 description: >
-  Use when asked to write, update, or improve documentation in docs/. Applies
-  after large code changes, after adding a new feature, or when the user says
-  "update the docs", "write documentation", "document this".
+  Use when the user asks to write or update durable project documentation, or
+  when a completed change materially affects existing docs. Keep documentation
+  concise, accurate, and aligned with current behavior.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.3.0 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.4.0 -->
 
-## Principles
+## Process
 
-- Write for someone unfamiliar with the project
-- Keep it concise with clear structure
-- Prefer updating existing files over creating new ones
-- Avoid duplicate or outdated documentation
+1. Read the implementation, project guidance, and existing documentation that
+   owns the topic.
+2. Decide whether documentation has long-term value. Do not record temporary
+   implementation chatter or create a new file when an existing section owns
+   the content.
+3. Update the smallest coherent section, preserving the project's structure,
+   terminology, examples, and tone.
+4. Include tested commands and concrete behavior. Never include secrets,
+   credentials, unsafe local paths, or claims unsupported by current code.
+5. Check links, code snippets, command names, and contradictions with nearby
+   docs. Run a documentation check when the repository provides one.
 
-## Standard docs/ structure
-
-```
-docs/
-├── architecture.md   ← overview, stack, directory structure
-├── conventions.md    ← naming, patterns, dos/don'ts
-├── flows.md          ← business flows, sequences
-├── setup.md          ← dev environment setup
-├── api.md            ← API behavior (if applicable)
-└── plans/            ← design docs and implementation plans
-                         (managed by coding-agent-brainstorm-feature / coding-agent-write-plan,
-                         not edited directly by this skill)
-```
-
-## When updating
-
-1. Read the existing file first
-2. Only edit the relevant section
-3. Keep the existing format and style
-4. Update the correct section — don't just append to the end
-
-## Format
-
-- H1 for the file title, H2 for main sections
-- Code blocks for every command and snippet
-- Tables for multi-attribute lists
-- Active voice, concise wording
+Create only the documents the project needs; do not impose a fixed `docs/`
+tree. Report changed documentation and validation without repeating the docs.

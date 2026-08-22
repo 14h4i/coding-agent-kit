@@ -1,126 +1,43 @@
 ---
 name: coding-agent-skill-creator
 description: >
-  Use when the user wants to create a new skill — when they say "create a
-  skill", "add a skill", "I want the agent to know how to do X", or
-  "/skill-new". Also called programmatically by coding-agent-scan-project with
-  a pre-built context object — in that case skip the questions and go straight
-  to Step 3.
+  Use when the user asks to create or update a reusable OpenCode skill,
+  or when another workflow supplies project-skill context. Produce a focused,
+  discoverable skill with only the resources its behavior requires.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.3.0 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.4.0 -->
 
-## Two modes
+## Inputs
 
-**Interactive** (user initiated) — ask questions in Step 1, then create.
-
-**Programmatic** (called by coding-agent-scan-project) — receives a context
-object with all answers already filled in. Skip Step 1 entirely, go straight
-to Step 2.
-
-Context object shape when called programmatically:
-
-```
-{
-  name: string,          // kebab-case skill name
-  location: "per-project" | "global",
-  purpose: string,       // what the skill does
-  triggers: string[],    // real phrases the user would say
-  reference_file: string // actual file path from the codebase to use as pattern
-  pattern_notes: string  // what was observed about the pattern in that file
-}
-```
-
----
+Accept an interactive request or a context object containing any known fields:
+`name`, `location`, `purpose`, `triggers`, `inputs`, `outputs`,
+`reference_file`, and `pattern_notes`. Infer safe details from repository
+evidence; ask only for missing information that materially changes behavior.
 
 ## Process
 
-### Step 1 — Ask questions (interactive mode only)
+1. Define the behavior and boundaries. Choose a short lowercase kebab-case name
+   that reflects the user's domain, not the kit brand. Write a discriminating
+   description that says both what the skill does and when it should trigger.
+2. Read real project references when available. Do not invent conventions that
+   repository evidence can settle.
+3. Choose location: repo `.opencode/skills/` or personal
+   `~/.config/opencode/skills/`. Prefer repo scope for project-specific behavior.
+4. Create the smallest useful `SKILL.md`. Assume the agent already understands
+   general software engineering; include only workflow, domain knowledge,
+   constraints, outputs, and verification that change its decisions.
+5. Use progressive disclosure when the skill needs supporting material:
+   - `references/` for detailed knowledge loaded on demand.
+   - `scripts/` for deterministic or repeatedly reimplemented operations.
+   - `assets/` for output resources, not instructions.
+   Keep references one level from `SKILL.md` and add no folder without a real
+   use case.
+6. Create only metadata documented by the target platform; do not invent unsupported files.
+7. Validate frontmatter, paths, referenced resources, trigger distinction, and
+   at least one observable success and failure scenario. Do not treat prose
+   string matching as behavioral validation.
 
-Skip this step if called programmatically with a context object.
-
-- What exactly should this skill do?
-- When will the user need it? (real trigger phrases they would say)
-- Expected input/output?
-- Global (`~/.config/opencode/skills/`) or per-project (`.opencode/skills/`)?
-- Is there an existing file in the codebase that shows the pattern this skill
-  should follow? (if yes, read it before Step 3)
-
-### Step 2 — Read the reference file
-
-If a `reference_file` was provided (programmatic) or the user named one
-(interactive), read its full content before writing the skill. The skill's
-template and pattern must be derived from what's actually in that file — not
-invented.
-
-If no reference file exists (the pattern doesn't exist in the codebase yet),
-note this in the skill and write a best-guess template based on the stack's
-conventions.
-
-### Step 3 — Create the SKILL.md
-
-For project-specific skills, choose names that match the project's domain and
-patterns instead of adding a kit prefix. Good names are short, kebab-case, and
-action-oriented, such as `create-component`, `add-api-route`, `write-migration`,
-or `billing-create-invoice`.
-
-Location:
-- Global: `~/.config/opencode/skills/<name>/SKILL.md`
-- Per-project: `.opencode/skills/<name>/SKILL.md`
-
-Required format:
-
-```markdown
----
-name: <skill-name-kebab-case>
-description: >
-  2-4 sentences: what the skill does, when to use it (real trigger phrases
-  the user would say), what it produces.
----
-
-## Pattern
-
-Reference: `<path to reference file, or "none — derived from stack conventions">`
-
-<Describe the pattern as observed in the reference file: structure, naming,
-imports, exports. Be specific — use actual names and paths from the file.>
-
-## Template
-
-<Actual code template derived from the reference file. Use placeholders only
-for the parts that vary — e.g. {{ComponentName}}, {{routePath}}.
-Everything else should mirror the real file's structure.>
-
-## Steps
-
-1. Create `<actual path pattern based on this codebase>/<Name>.<ext>`
-2. <Any additional steps specific to this project: export from index,
-   register in router, etc. Only include steps that are actually needed
-   in this codebase — don't invent steps.>
-
-## Verify
-
-<How to confirm it works in this project — the actual dev/test/typecheck
-command found during scan.>
-```
-
-### Step 4 — Self-check before saving
-
-Before writing the file, verify:
-
-- [ ] `description` contains real trigger phrases (words the user would say),
-  not internal skill names
-- [ ] Skill name matches the project's domain and pattern, not the kit brand
-- [ ] Template is derived from the reference file, not invented from scratch
-- [ ] File path in Steps uses the actual directory structure of this project
-- [ ] Verify command matches the actual command in the project's AGENTS.md
-- [ ] No steps that reference things that don't exist in this codebase
-
-Fix any issues, then save the file.
-
-### Step 5 — Confirm
-
-After saving, report:
-- Skill name and location
-- Reference file used (or "none")
-- One-line summary of what the skill does
+The skill body may use the structure best suited to its job; do not force every
+skill into identical Pattern, Template, Steps, and Verify sections. Report the
+location, resources created, validation performed, and any assumption.

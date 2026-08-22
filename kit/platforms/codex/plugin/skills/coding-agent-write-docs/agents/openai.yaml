@@ -1,0 +1,5 @@
+# CODING_AGENT_KIT_MANAGED version=1.4.0
+interface:
+  display_name: "Coding Agent: Write Docs"
+  short_description: "Write concise long-term project documentation"
+  default_prompt: "Use $coding-agent-write-docs to update the project documentation for this change."

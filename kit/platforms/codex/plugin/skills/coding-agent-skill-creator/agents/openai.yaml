@@ -1,0 +1,5 @@
+# CODING_AGENT_KIT_MANAGED version=1.4.0
+interface:
+  display_name: "Coding Agent: Skill Creator"
+  short_description: "Create a focused reusable agent skill"
+  default_prompt: "Use $coding-agent-skill-creator to create a reusable skill for this workflow."

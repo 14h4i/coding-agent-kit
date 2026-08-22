@@ -1,16 +1,14 @@
 # Shared Feature Lifecycle
 
-For non-trivial feature work:
+Route work by the smallest artifact that makes it reliable:
 
-1. Brainstorm and approve a design document at
-   `docs/plans/YYYY-MM-DD-<feature-name>-design.md`.
-2. Turn the approved design into an executable plan at
-   `docs/plans/YYYY-MM-DD-<feature-name>-plan.md`.
-3. Implement one task at a time, or explicitly choose the accelerated
-   full-plan workflow.
-4. Review the completed implementation against the design and produce a
-   manual test checklist.
+- **Analysis or spike:** inspect and answer. Do not create durable project files
+  unless the user asks to initialize documentation or guidance.
+- **Bounded change:** for a clear change in a well-understood flow, state a
+  lightweight in-chat approach and use the normal platform workflow.
+- **Feature or architectural change:** approve and save
+  `docs/plans/YYYY-MM-DD-<feature-name>-design.md`, write the matching plan,
+  implement one task or the full plan, then run the separate feature review.
 
-Do not skip the design artifact because the request is clear. A clear request
-may shorten the discussion, but it does not remove the design and plan
-artifacts for non-trivial work.
+A detailed request can shorten design discussion, but feature work still needs
+the saved design artifact before a plan is created.

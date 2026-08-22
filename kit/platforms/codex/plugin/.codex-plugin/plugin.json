@@ -1,7 +1,7 @@
 {
   "name": "coding-agent-kit",
-  "version": "1.3.0",
-  "description": "Structured project understanding, planning, implementation, and review workflows for Codex.",
+  "version": "1.4.0",
+  "description": "Structured project analysis, planning, debugging, implementation, and review workflows for Codex.",
   "author": {
     "name": "14h4i",
     "url": "https://github.com/14h4i"
@@ -18,19 +18,21 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "coding-agent-kit",
-    "shortDescription": "Project setup, planning, implementation, and review skills for Codex.",
-    "longDescription": "A focused Codex workflow kit with reusable skills for scanning projects, writing docs, creating project skills, planning features, implementing one task at a time or all remaining approved tasks, and reviewing completed work.",
+    "shortDescription": "Project analysis, planning, debugging, implementation, and review skills.",
+    "longDescription": "A focused Codex workflow kit with reusable skills for analyzing or initializing projects, writing docs, creating project skills, planning features, debugging issues, implementing one task or a full approved plan, and reviewing completed work.",
     "developerName": "14h4i",
-    "category": "Productivity",
+    "category": "Developer Tools",
     "capabilities": [
+      "Interactive",
       "Read",
       "Write"
     ],
     "websiteURL": "https://github.com/14h4i/coding-agent-kit",
     "defaultPrompt": [
-      "Scan this repo and set up Codex guidance.",
+      "Analyze this repo without changing files.",
       "Plan this feature before implementation.",
       "Implement the approved plan.",
+      "Debug this failing behavior from evidence.",
       "Review this feature against the plan."
     ],
     "brandColor": "#2563EB"

@@ -1,112 +1,60 @@
 ---
 name: scan-project
 description: >
-  Use when starting work on an unfamiliar project, when asked to "understand
-  this project", "scan the project", "analyze the codebase", or before making
-  large changes. Read the repository, document its architecture, create
-  Antigravity project guidance, and suggest useful repo-scoped skills.
+  Use to understand an unfamiliar project or initialize durable project
+  guidance in Antigravity. Default to read-only analysis; write docs and
+  guidance only when initialization is explicitly requested.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.3.0 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.4.0 -->
 
-## Process
+## Choose a Mode
 
-### Step 1 - Discover Structure
+- **Analyze** is the default for "understand", "scan", "analyze", review, or
+  pre-change context gathering. Read and report; do not create project files.
+- **Initialize** applies when the user explicitly asks to initialize project
+  docs/guidance, or when the `setup-project` skill from this plugin delegates that mode.
 
-Read only at first:
+If intent is unclear, stay in Analyze mode and mention that Initialize is
+available.
 
-1. Repository root listing and `README.md`.
-2. Package or runtime files such as `package.json`, `go.mod`, `Cargo.toml`,
-   `pyproject.toml`, or `composer.json`.
-3. Directory structure, excluding generated folders.
-4. Existing docs, `CONTRIBUTING.md`, `.agents/rules/`, and existing `GEMINI.md` or `AGENTS.md` guidance.
-5. Config files that reveal commands or conventions. Do not edit secrets.
+## Analyze
 
-### Step 2 - Analyze
+1. Read the root, README, manifests, directory structure, existing docs,
+   .agents/rules/project-guidance.md, and configuration that reveals commands or conventions.
+   Exclude generated/vendor directories and never read secret values.
+2. Identify stack and versions, commands, directory responsibilities, core
+   flows, naming/import conventions, test strategy, protected areas, and
+   repeated workflows that may justify project skills.
+3. Report architecture, conventions, commands, important risks, and remaining
+   uncertainty with file evidence. Do not write files in this mode.
 
-Identify:
+## Project Skill Recommendations
 
-- Language, framework, runtime, and package manager.
-- Build, test, lint, and dev commands.
-- Directory responsibilities.
-- Naming and import/export conventions.
-- Critical files or folders that should not be edited casually.
-- Repeated patterns that could justify repo-scoped skills.
+- Suggest no skill unless repository evidence shows a repeated, project-specific
+  workflow that benefits from reusable guidance.
+- Do not duplicate an existing kit or repository skill, and do not package
+  generic software-engineering knowledge as a project skill.
+- Prioritize at most 1-3 recommendations. For each, state the proposed domain
+  name, trigger, supporting repository paths, and concrete reusable outcome.
+- A recommendation never authorizes creation. Ask for approval before creating
+  any skill, including in Initialize mode.
 
-### Step 3 - Create or Update Docs
+## Initialize
 
-Create or update:
+1. Complete Analyze first.
+2. Create or update only durable, evidence-backed material:
+   - `docs/architecture.md` for structure and core flows.
+   - `docs/conventions.md` for commands and established patterns.
+   - `docs/flows.md` only when meaningful system or user flows exist.
+   - `docs/plans/` for future design and plan artifacts.
+   - `.agents/rules/project-guidance.md` for concise project-specific guidance.
+3. Preserve user-authored content and update existing docs instead of creating
+   duplicates. Do not edit Antigravity settings, hooks, sidecars, or MCP configuration during initialization.
+4. Apply the recommendation policy above to repo-scoped skills under
+   `.agents/skills/`; use project-domain names, not the kit brand.
+5. For each approved skill, provide a real reference when available and invoke
+   the `skill-creator` skill from this plugin.
 
-- `docs/architecture.md` - overview, stack, directory structure, core flow.
-- `docs/conventions.md` - naming, patterns, commands, what not to do.
-- `docs/flows.md` - key user, data, API, or build flows.
-- `docs/plans/` - create the directory, but do not add placeholder files.
-
-Prefer updating existing docs over creating duplicates.
-
-### Step 4 - Create Project Antigravity Rules
-
-Create or update `.agents/rules/project-guidance.md` with:
-
-```md
-# <Project name>
-
-<Short description>
-
-## Stack
-- <language/runtime>
-- <framework>
-- <database/cache if any>
-
-## Commands
-- Dev: `<command>`
-- Build: `<command>`
-- Test: `<command>`
-- Lint: `<command>`
-
-## Structure
-- `<dir>/` - <purpose>
-
-## Conventions
-- <important rule>
-
-## Off-limits
-- <file or area>
-
-## Refs
-- docs/architecture.md
-- docs/conventions.md
-- docs/flows.md
-```
-
-Do not create `.opencode/`, `.codex/`, `.claude/`, Antigravity settings, hooks, sidecars, or MCP config unless the user explicitly approves a project config change.
-
-### Step 5 - Suggest Repo-Scoped Skills
-
-Suggest `.agents/skills/<project-specific-name>/SKILL.md` only for repeated
-workflows found in the actual codebase. Generated project skills should use
-names that match the project's domain and patterns, not the kit brand.
-
-Examples:
-
-| Signal | Skill |
-|---|---|
-| Consistent component pattern | `create-component` |
-| Consistent API route pattern | `create-api-route` |
-| Consistent test pattern | `create-test` |
-| Consistent model or migration pattern | `create-model` |
-
-Ask for confirmation before creating repo-scoped skills.
-
-### Step 6 - Create Approved Skills
-
-For each approved skill:
-
-1. Pick a real reference file from the repo.
-2. Use the `skill-creator` skill from this plugin.
-3. Place the skill under `.agents/skills/<project-specific-name>/SKILL.md`.
-
-### Report
-
-Summarize the stack, files created or updated, commands found, suggested or
-created skills, and anything that needs confirmation.
+Report the mode used, evidence found, files changed if any, verification, and
+approved or suggested project skills.

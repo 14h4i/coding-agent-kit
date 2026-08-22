@@ -1,19 +1,22 @@
 # coding-agent-kit - Antigravity Rules
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.3.0 lang=en -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.4.0 lang=en -->
 
-Applies to Google Antigravity when the coding-agent-kit plugin is loaded. Workspace rules in `.agents/rules/` may add more specific repository guidance.
+Applies when the coding-agent-kit plugin is loaded. More specific workspace
+rules in `.agents/rules/`, `GEMINI.md`, or `AGENTS.md` may extend these rules.
 
----
+## Action Boundaries
 
-## Core Principles
-
-- Prioritize accuracy over speed.
-- Prefer the simplest solution that meets the requirement.
-- Only change what is in scope.
-- Inspect first; ask only when unresolved ambiguity materially affects the outcome.
-
----
+- Inspect relevant code and guidance before deciding or editing. Do not guess
+  business behavior or change working code without an in-scope reason.
+- Answer, explanation, review, diagnosis, and planning requests are read-only
+  unless the user also asks for a change.
+- Explicit change, build, or fix requests authorize safe in-scope local edits
+  and relevant non-destructive validation.
+- Confirm destructive actions, external writes, purchases, costly operations,
+  protected configuration changes, and material scope expansion.
+- Prefer the simplest compatible change, preserve existing public behavior,
+  and leave unrelated code untouched.
 
 <!-- COMMUNICATION_START -->
 ## Communication
@@ -24,132 +27,34 @@ Applies to Google Antigravity when the coding-agent-kit plugin is loaded. Worksp
 - Preserve the conclusion, evidence, caveats, and next steps in final reports.
 <!-- COMMUNICATION_END -->
 
----
+## Workflow Routing
 
-## Action Boundaries
-
-- For answer, explanation, review, diagnosis, or planning requests, inspect
-  and report; do not implement unless asked.
-- For change, build, or fix requests, make in-scope local edits and run
-  relevant non-destructive validation without asking first.
-- Confirm before destructive actions, external writes, purchases, costly work,
-  protected configuration changes, or material scope expansion.
-
----
-
-## Understanding
-
-Before changing code:
-
-- Read and understand related code.
-- Read `docs/`, `README`, or relevant comments if present.
-- Identify the current flow and core logic.
-- Don't guess business logic.
-- Don't change code just because it "could be improved".
-
----
-
-## Planning
-
-For non-trivial feature work, use installed Antigravity skills instead of
-custom one-off prompts:
-
-1. the `brainstorm-feature` skill - explore intent, approve a design, and
-   save `docs/plans/*-design.md`.
-2. the `write-plan` skill - turn the saved design doc into concrete tasks.
-3. the `implement-task` skill - implement one task at a time, or the
-   `implement-plan` skill - implement all remaining tasks when the approved
-   plan is clear.
-4. the `review-feature` skill - review implementation against the design.
-
-Use `implement-task` as the safer default when checkpoints matter. Use
-`implement-plan` only as an accelerated mode; it does not run `review-feature`
-automatically.
-
-For small, clear, single-file changes, proceed directly with the normal
-Antigravity workflow and keep the final report short.
-
-For medium tasks, write a lightweight inline plan before editing:
-
-- Summary of the problem.
-- Proposed approach and why.
-- Files or areas that will change.
-- Assumptions, if any.
-
----
+- For analysis or a spike, inspect and report without creating project files.
+- For a clear bounded change, use a lightweight in-chat approach and proceed.
+- For feature or architectural work, use the `brainstorm-feature`,
+  `write-plan`, `implement-task` or `implement-plan`, and then separate
+  `review-feature` skills.
+- Use `debug-issue` for bugs, regressions, failing tests, crashes, or
+  unexplained behavior.
 
 ## Antigravity Surfaces
 
-- Durable repository guidance belongs in `.agents/rules/`, `GEMINI.md`, or `AGENTS.md` depending on the workspace convention.
-- Reusable workflows belong in `.agents/skills/` for a workspace or `~/.gemini/config/skills/` for global use.
-- Antigravity settings belong in the Antigravity settings UI and documented `~/.gemini/` configuration files.
-- Do not edit model, provider, permission, sandbox, auth, telemetry, hooks, sidecars, MCP, or plugin settings unless the user explicitly asks.
+- Repository guidance: `.agents/rules/`, `GEMINI.md`, or `AGENTS.md` according
+  to the workspace convention.
+- Reusable skills: `.agents/skills/`, `~/.gemini/config/skills/`, or the
+  documented Antigravity CLI skill directory.
+- Do not edit model, provider, permission, sandbox, auth, telemetry, hooks,
+  sidecars, MCP, plugin, or settings configuration unless explicitly asked.
 - Prefer skills over custom prompts for reusable workflows.
 
----
+## Repository Work
 
-## Simplicity
-
-- Prefer the simplest solution.
-- Don't add abstractions, config, layers, or services unless truly needed.
-- Don't rewrite code that's working fine.
-
----
-
-## Scope Control
-
-- Only change what was requested.
-- Don't refactor, rename, or reformat code outside the scope.
-- Match the existing style of the project.
-
----
-
-## Implementation
-
-- Build on the existing system, don't rewrite it.
-- Don't change APIs or behavior unless requested.
-- Prefer touching the fewest files possible.
-- Preserve backward compatibility where possible.
-
----
-
-## Git
-
-- Don't commit, push, or merge unless explicitly asked.
-- When asked to commit, use a concise conventional commit message.
-- Don't bundle unrelated changes into one commit.
-
----
-
-## Validation
-
-Before reporting completion:
-
-- Check logic and edge cases.
-- Ensure existing functionality isn't broken.
-- Run lint, typecheck, test, or build when the project provides them.
-- If validation cannot run, explain why.
-
----
-
-## Documentation
-
-- Only write long-term documentation to `docs/`.
-- Update existing docs instead of creating duplicates.
-- Keep docs structured and current with the behavior they describe.
-
----
-
-## Safety
-
-Never do the following without explicit request:
-
-- Delete data or reset databases.
-- Edit `.env`, secrets, or keys.
-- Change deploy, CI/CD, Docker, auth, model provider, approval, permission,
-  sandbox, telemetry, hooks, sidecars, MCP, or plugin config.
-- Add packages or change major dependencies.
-- Commit, push, merge, publish, or deploy.
-
-If a task touches any of these, state clearly what will change and why, then
-wait for confirmation.
+- Match project conventions and read relevant docs before editing.
+- Keep durable documentation current; update existing docs rather than adding
+  duplicates or temporary implementation notes.
+- Do not commit, push, merge, publish, deploy, add packages, change major
+  dependencies, edit secrets, or reset data unless explicitly requested.
+- Before completion, run fresh relevant checks from the current worktree. State
+  what ran and any meaningful limitation; do not claim unrun checks passed.
+- Match the response to the task. Do not force empty report sections for a
+  simple answer or change.

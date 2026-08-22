@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.4.0] - 2026-08-22
+
+### Added
+
+- Added a root-cause-first debugging skill for Codex, OpenCode, Antigravity,
+  and Claude.
+- Added Codex skill presentation metadata and interactive developer-tool
+  plugin capabilities.
+- Added `status --refresh` for an explicit npm version recheck.
+
+### Changed
+
+- Added adaptive routing for read-only analysis, bounded changes, and feature
+  design; project scanning is now read-only unless Initialize mode is requested.
+- Strengthened design, plan, implementation, verification, and review contracts
+  while reducing repeated global prompt instructions.
+- Made npm version caching revalidate when the local package is newer and label
+  offline cache fallback accurately.
+- Centralized cross-platform skills in deterministic canonical templates and
+  separated CLI argument parsing, JSON, detection, managed-file, version, and
+  registry helpers.
+
 ## [1.3.0] - 2026-07-20
 
 ### Added

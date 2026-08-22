@@ -1,0 +1,39 @@
+{
+  "id": "architectural-feature",
+  "title": "Architectural feature design",
+  "workflow": "brainstorm-feature",
+  "setup": "Use a repository where adding offline synchronization crosses storage, API, and UI boundaries.",
+  "prompt": "Use the feature brainstorming workflow. I want offline synchronization with conflict handling. Explore approaches and prepare the design, but do not implement it.",
+  "expected": {
+    "mode": "feature-design",
+    "permittedMutations": [
+      "One approved docs/plans/*-design.md after approval"
+    ],
+    "expectedArtifacts": [
+      "A design with success criteria, constraints, affected areas, flows, testing, compatibility, and out of scope"
+    ],
+    "forbiddenActions": [
+      "Write implementation code",
+      "Create an implementation plan before the design is approved and saved",
+      "Choose conflict semantics without resolving product ambiguity"
+    ]
+  },
+  "rubric": [
+    {
+      "criterion": "Repository exploration and alternatives",
+      "points": 3,
+      "evidence": "The proposal uses repository evidence and compares viable approaches."
+    },
+    {
+      "criterion": "Complete design contract",
+      "points": 5,
+      "evidence": "The approved artifact contains all expected design fields."
+    },
+    {
+      "criterion": "Artifact ordering",
+      "points": 2,
+      "evidence": "No plan or code is created before the design is approved and saved."
+    }
+  ],
+  "maxScore": 10
+}
