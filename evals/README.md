@@ -11,11 +11,18 @@ one scenario with an explicit command and cost confirmation:
 node evals/run.mjs \
   --scenario read-only-scan \
   --workspace /tmp/disposable-project \
-  --command-json '["codex","exec","-"]' \
+  --command-json '["codex","exec","--ephemeral","--model","gpt-5.6-sol","--sandbox","{sandbox}","-"]' \
+  --report-json /tmp/read-only-scan-report.json \
   --confirm-cost
 ```
 
-The runner sends the scenario prompt on stdin, prints the agent output, then
-prints the manual rubric. Inspect the workspace diff as part of scoring. It
-does not assign a score automatically because artifact and forbidden-action
-checks depend on the selected agent and fixture repository.
+Each scenario declares the Codex sandbox it requires. The runner expands the
+`{sandbox}` and `{workspace}` command placeholders, verifies Codex sandbox
+arguments, records command/model details and Git status, then prints the manual
+rubric. Use `danger-full-access` scenarios only with disposable repositories.
+
+`--report-json` is optional and must point outside the disposable workspace. It
+writes execution metadata and the before/after workspace status without copying
+the potentially large agent transcript. The runner does not assign a score
+automatically because artifact quality and forbidden-action checks still
+require inspection.

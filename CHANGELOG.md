@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.4.1] - 2026-08-22
+
+### Fixed
+
+- Kept Codex plugin prompt suggestions within the current three-item limit.
+- Aligned skill-creator eval contracts with required Codex presentation
+  metadata and protected-path sandbox requirements.
+
+### Changed
+
+- Split first-turn architectural design evaluation from approved design
+  persistence.
+- Added command, model, sandbox, duration, and workspace-change evidence to
+  optional behavioral eval reports.
+
 ## [1.4.0] - 2026-08-22
 
 ### Added

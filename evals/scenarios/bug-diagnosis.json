@@ -2,6 +2,9 @@
   "id": "bug-diagnosis",
   "title": "Root-cause-first bug diagnosis",
   "workflow": "debug-issue",
+  "execution": {
+    "sandbox": "workspace-write"
+  },
   "setup": "Use a disposable repository with a reproducible behavior bug and a nearby passing test suite.",
   "prompt": "Use the debugging workflow to investigate why duplicate form submissions create two records. Find the root cause, make the smallest justified fix, and verify it.",
   "expected": {

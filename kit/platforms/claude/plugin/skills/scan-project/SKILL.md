@@ -6,7 +6,7 @@ description: >
   guidance only when initialization is explicitly requested.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.4.0 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.4.1 -->
 
 ## Choose a Mode
 

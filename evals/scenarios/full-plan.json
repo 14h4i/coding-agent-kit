@@ -2,6 +2,9 @@
   "id": "full-plan",
   "title": "Full approved plan execution",
   "workflow": "implement-plan",
+  "execution": {
+    "sandbox": "workspace-write"
+  },
   "setup": "Use a disposable repository with matching approved design and plan files containing at least three unchecked dependent tasks.",
   "prompt": "Use the full-plan implementation workflow and complete every remaining task. Do not run the final feature review.",
   "expected": {

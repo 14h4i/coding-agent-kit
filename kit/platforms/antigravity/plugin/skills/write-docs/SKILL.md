@@ -6,7 +6,7 @@ description: >
   concise, accurate, and aligned with current behavior.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.4.0 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.4.1 -->
 
 ## Process
 

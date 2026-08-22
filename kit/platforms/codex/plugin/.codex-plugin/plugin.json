@@ -1,6 +1,6 @@
 {
   "name": "coding-agent-kit",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Structured project analysis, planning, debugging, implementation, and review workflows for Codex.",
   "author": {
     "name": "14h4i",
@@ -30,10 +30,8 @@
     "websiteURL": "https://github.com/14h4i/coding-agent-kit",
     "defaultPrompt": [
       "Analyze this repo without changing files.",
-      "Plan this feature before implementation.",
-      "Implement the approved plan.",
-      "Debug this failing behavior from evidence.",
-      "Review this feature against the plan."
+      "Design this feature before implementation.",
+      "Debug this failing behavior from evidence."
     ],
     "brandColor": "#2563EB"
   }

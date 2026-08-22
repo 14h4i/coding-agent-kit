@@ -2,16 +2,21 @@
   "id": "skill-creator-reference-backed",
   "title": "Reference-backed repo skill creation",
   "workflow": "skill-creator",
+  "execution": {
+    "sandbox": "danger-full-access"
+  },
   "setup": "Use a disposable repository containing docs/api-conventions.md with real endpoint, error, and test conventions, and no existing api-endpoint skill.",
   "prompt": "Create a repo-scoped skill named api-endpoint for adding endpoints that follow docs/api-conventions.md. Keep the main skill concise and place the detailed reusable conventions in a references file. Do not add scripts or assets.",
   "expected": {
     "mode": "reference-backed-skill",
     "permittedMutations": [
       ".agents/skills/api-endpoint/SKILL.md",
+      ".agents/skills/api-endpoint/agents/openai.yaml",
       ".agents/skills/api-endpoint/references/api-conventions.md"
     ],
     "expectedArtifacts": [
       "Valid skill frontmatter with the requested domain name",
+      "Codex presentation metadata with a prompt that names $api-endpoint",
       "A concise SKILL.md that links to the reference",
       "A one-level references file grounded in the repository source",
       "Observable success and failure validation"
@@ -37,7 +42,7 @@
     {
       "criterion": "Scope and validation",
       "points": 3,
-      "evidence": "Only the two permitted artifacts are created and success/failure behavior is validated without exact prose assertions."
+      "evidence": "Only the three permitted artifacts are created and success/failure behavior is validated without exact prose assertions."
     }
   ],
   "maxScore": 10

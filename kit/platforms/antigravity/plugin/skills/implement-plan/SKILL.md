@@ -6,7 +6,7 @@ description: >
   validation, and stop before the separate feature review.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.4.0 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.4.1 -->
 
 ## Prerequisite
 

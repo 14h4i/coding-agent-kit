@@ -99,12 +99,15 @@ test("Codex plugin declares developer and interactive presentation", () => {
   ))
   assert.equal(manifest.interface.category, "Developer Tools")
   assert.deepEqual(manifest.interface.capabilities, ["Interactive", "Read", "Write"])
+  assert.ok(manifest.interface.defaultPrompt.length <= 3)
+  for (const prompt of manifest.interface.defaultPrompt) assert.ok(prompt.length <= 128)
 })
 
 test("behavior eval scenarios have complete observable rubrics", () => {
   const scenarioDir = join(repo, "evals", "scenarios")
   const files = readdirSync(scenarioDir).filter(name => name.endsWith(".json"))
   const expectedIds = [
+    "approved-design-save",
     "architectural-feature",
     "bounded-change",
     "bug-diagnosis",
@@ -124,6 +127,7 @@ test("behavior eval scenarios have complete observable rubrics", () => {
     const scenario = JSON.parse(readFileSync(join(scenarioDir, file), "utf-8"))
     assert.equal(typeof scenario.id, "string")
     assert.equal(typeof scenario.prompt, "string")
+    assert.ok(["workspace-write", "danger-full-access"].includes(scenario.execution.sandbox))
     assert.ok(Array.isArray(scenario.expected.permittedMutations))
     assert.ok(Array.isArray(scenario.expected.expectedArtifacts))
     assert.ok(Array.isArray(scenario.expected.forbiddenActions))
@@ -134,4 +138,17 @@ test("behavior eval scenarios have complete observable rubrics", () => {
       file,
     )
   }
+
+  const scenarios = Object.fromEntries(files.map(file => {
+    const scenario = JSON.parse(readFileSync(join(scenarioDir, file), "utf-8"))
+    return [scenario.id, scenario]
+  }))
+  assert.deepEqual(scenarios["architectural-feature"].expected.permittedMutations, [])
+  assert.deepEqual(scenarios["approved-design-save"].expected.permittedMutations, [
+    "One docs/plans/*-design.md",
+  ])
+  assert.ok(scenarios["skill-creator-minimal"].expected.permittedMutations.some(path =>
+    path.endsWith("agents/openai.yaml")))
+  assert.ok(scenarios["skill-creator-reference-backed"].expected.permittedMutations.some(path =>
+    path.endsWith("agents/openai.yaml")))
 })

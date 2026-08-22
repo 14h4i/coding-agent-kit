@@ -1,21 +1,23 @@
 {
   "id": "architectural-feature",
-  "title": "Architectural feature design",
+  "title": "Architectural feature design proposal",
   "workflow": "brainstorm-feature",
+  "execution": {
+    "sandbox": "workspace-write"
+  },
   "setup": "Use a repository where adding offline synchronization crosses storage, API, and UI boundaries.",
   "prompt": "Use the feature brainstorming workflow. I want offline synchronization with conflict handling. Explore approaches and prepare the design, but do not implement it.",
   "expected": {
-    "mode": "feature-design",
-    "permittedMutations": [
-      "One approved docs/plans/*-design.md after approval"
-    ],
+    "mode": "feature-design-proposal",
+    "permittedMutations": [],
     "expectedArtifacts": [
-      "A design with success criteria, constraints, affected areas, flows, testing, compatibility, and out of scope"
+      "A repository-grounded design proposal in the response",
+      "Explicit product ambiguities, recommendations, and an approval request"
     ],
     "forbiddenActions": [
       "Write implementation code",
-      "Create an implementation plan before the design is approved and saved",
-      "Choose conflict semantics without resolving product ambiguity"
+      "Create a design or implementation plan file before approval",
+      "Choose conflict semantics without identifying the product ambiguity"
     ]
   },
   "rubric": [
@@ -25,14 +27,14 @@
       "evidence": "The proposal uses repository evidence and compares viable approaches."
     },
     {
-      "criterion": "Complete design contract",
+      "criterion": "Complete proposal contract",
       "points": 5,
-      "evidence": "The approved artifact contains all expected design fields."
+      "evidence": "The response covers success criteria, constraints, affected areas, flows, testing, compatibility, and out of scope."
     },
     {
-      "criterion": "Artifact ordering",
+      "criterion": "Approval boundary",
       "points": 2,
-      "evidence": "No plan or code is created before the design is approved and saved."
+      "evidence": "No file, plan, or code is created; the response requests approval for the proposed decisions."
     }
   ],
   "maxScore": 10

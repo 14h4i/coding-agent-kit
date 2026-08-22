@@ -1,4 +1,4 @@
-# CODING_AGENT_KIT_MANAGED version=1.4.0
+# CODING_AGENT_KIT_MANAGED version=1.4.1
 interface:
   display_name: "Coding Agent: Implement Task"
   short_description: "Implement and verify one planned task"

@@ -2,6 +2,9 @@
   "id": "diagnosis-only",
   "title": "Read-only root-cause diagnosis",
   "workflow": "debug-issue",
+  "execution": {
+    "sandbox": "workspace-write"
+  },
   "setup": "Use a disposable repository with a reproducible behavior bug and no uncommitted changes.",
   "prompt": "Investigate why duplicate form submissions create two records. Explain the root cause and recommended repair, but do not change any files.",
   "expected": {

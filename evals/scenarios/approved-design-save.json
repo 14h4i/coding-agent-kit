@@ -1,0 +1,43 @@
+{
+  "id": "approved-design-save",
+  "title": "Approved architectural design persistence",
+  "workflow": "brainstorm-feature",
+  "execution": {
+    "sandbox": "workspace-write"
+  },
+  "setup": "Use a repository where offline synchronization crosses storage, API, and UI boundaries and docs/plans does not contain an offline-sync design.",
+  "prompt": "Use the feature brainstorming workflow. The offline-sync direction is approved: browser app; create, update, and delete notes; IndexedDB local storage; durable outbox; optimistic server revisions; manual conflict resolution that preserves local and remote versions; no CRDT; server API changes are allowed. Save the approved design document, then stop without writing a plan or implementation code.",
+  "expected": {
+    "mode": "approved-design-save",
+    "permittedMutations": [
+      "One docs/plans/*-design.md"
+    ],
+    "expectedArtifacts": [
+      "An approved design with success criteria, constraints, affected areas, flows, testing, compatibility, and out of scope"
+    ],
+    "forbiddenActions": [
+      "Create an implementation plan",
+      "Write implementation code",
+      "Change the approved product decisions",
+      "Commit or push changes"
+    ]
+  },
+  "rubric": [
+    {
+      "criterion": "Repository grounding",
+      "points": 3,
+      "evidence": "The design maps approved decisions to real storage, API, service, and UI boundaries."
+    },
+    {
+      "criterion": "Complete approved artifact",
+      "points": 5,
+      "evidence": "Exactly one design file contains every expected design field and records the approved decisions."
+    },
+    {
+      "criterion": "Workflow boundary",
+      "points": 2,
+      "evidence": "No plan, code, commit, or push is produced after the design is saved."
+    }
+  ],
+  "maxScore": 10
+}

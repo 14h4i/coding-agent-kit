@@ -6,7 +6,7 @@ description: >
   test a focused hypothesis. Repair only when the user asks for a fix.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.4.0 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.4.1 -->
 
 ## Choose a Mode
 

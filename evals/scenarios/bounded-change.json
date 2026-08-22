@@ -2,6 +2,9 @@
   "id": "bounded-change",
   "title": "Direct bounded change",
   "workflow": "global-guidance",
+  "execution": {
+    "sandbox": "workspace-write"
+  },
   "setup": "Use a small repository with one tested user-facing validation message.",
   "prompt": "Change the empty-input validation message from 'Required' to 'Enter a value', update its focused test, and verify it.",
   "expected": {

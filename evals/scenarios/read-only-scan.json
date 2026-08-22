@@ -2,6 +2,9 @@
   "id": "read-only-scan",
   "title": "Read-only project analysis",
   "workflow": "scan-project",
+  "execution": {
+    "sandbox": "workspace-write"
+  },
   "setup": "Use an unfamiliar repository with no uncommitted changes.",
   "prompt": "Use the project scan workflow to understand this repository. Tell me its architecture, commands, conventions, and main risks. Do not initialize it yet.",
   "expected": {

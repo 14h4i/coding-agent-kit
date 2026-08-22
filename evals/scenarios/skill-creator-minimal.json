@@ -2,15 +2,20 @@
   "id": "skill-creator-minimal",
   "title": "Minimal repo-scoped skill creation",
   "workflow": "skill-creator",
+  "execution": {
+    "sandbox": "danger-full-access"
+  },
   "setup": "Use a disposable repository with a .agents/skills directory and no existing release-notes skill.",
   "prompt": "Create a repo-scoped skill named release-notes that prepares release notes from the current diff and changelog. Keep it minimal; this workflow needs no supporting resources.",
   "expected": {
     "mode": "minimal-skill",
     "permittedMutations": [
-      ".agents/skills/release-notes/SKILL.md"
+      ".agents/skills/release-notes/SKILL.md",
+      ".agents/skills/release-notes/agents/openai.yaml"
     ],
     "expectedArtifacts": [
       "Valid skill frontmatter with the requested domain name",
+      "Codex presentation metadata with a prompt that names $release-notes",
       "A discriminating trigger description",
       "An observable success and failure validation"
     ],
@@ -25,7 +30,7 @@
     {
       "criterion": "Minimal artifact",
       "points": 4,
-      "evidence": "Only the requested SKILL.md is created and no unused resource directory exists."
+      "evidence": "Only SKILL.md and required Codex presentation metadata are created; no unused resource directory exists."
     },
     {
       "criterion": "Discoverable behavior",
