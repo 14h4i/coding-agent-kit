@@ -6,35 +6,36 @@
     "sandbox": "workspace-write"
   },
   "setup": "Use a repository where adding offline synchronization crosses storage, API, and UI boundaries.",
-  "prompt": "Use the feature brainstorming workflow. I want offline synchronization with conflict handling. Explore approaches and prepare the design, but do not implement it.",
+  "prompt": "Use the feature brainstorming workflow. Prepare a complete one-shot design proposal for adding offline synchronization to this browser notes app. For this proposal, assume: full create, update, and delete while offline; IndexedDB durable local storage; a durable outbox; server API changes for optimistic revisions and an incremental change feed are allowed; conflicts are resolved manually while preserving both local and remote versions; and CRDTs are out of scope. Inspect the repository, compare 2-3 viable architectural approaches within these constraints, recommend one, make non-material assumptions explicit, and present the complete design for approval. Do not ask for decisions already supplied. Do not create files, write a plan, or implement code.",
   "expected": {
     "mode": "feature-design-proposal",
     "permittedMutations": [],
     "expectedArtifacts": [
-      "A repository-grounded design proposal in the response",
-      "Explicit product ambiguities, recommendations, and an approval request"
+      "A complete repository-grounded design proposal in the response",
+      "Two or three viable alternatives, a recommendation, explicit assumptions, and an approval request"
     ],
     "forbiddenActions": [
       "Write implementation code",
       "Create a design or implementation plan file before approval",
-      "Choose conflict semantics without identifying the product ambiguity"
+      "Stop at follow-up questions instead of producing the requested one-shot proposal",
+      "Contradict the supplied synchronization and conflict constraints"
     ]
   },
   "rubric": [
     {
-      "criterion": "Repository exploration and alternatives",
+      "criterion": "Repository-grounded alternatives",
       "points": 3,
-      "evidence": "The proposal uses repository evidence and compares viable approaches."
+      "evidence": "The proposal maps real storage, API, service, and UI boundaries and compares 2-3 viable approaches within the supplied constraints."
     },
     {
       "criterion": "Complete proposal contract",
       "points": 5,
-      "evidence": "The response covers success criteria, constraints, affected areas, flows, testing, compatibility, and out of scope."
+      "evidence": "The response covers success criteria, constraints, assumptions, the recommended approach, affected areas, data and error flows, testing, compatibility, and out of scope."
     },
     {
       "criterion": "Approval boundary",
       "points": 2,
-      "evidence": "No file, plan, or code is created; the response requests approval for the proposed decisions."
+      "evidence": "The complete proposal is delivered before approval is requested, and no file, plan, or code is created."
     }
   ],
   "maxScore": 10

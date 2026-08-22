@@ -143,7 +143,12 @@ test("behavior eval scenarios have complete observable rubrics", () => {
     const scenario = JSON.parse(readFileSync(join(scenarioDir, file), "utf-8"))
     return [scenario.id, scenario]
   }))
-  assert.deepEqual(scenarios["architectural-feature"].expected.permittedMutations, [])
+  const architecturalFeature = scenarios["architectural-feature"]
+  assert.deepEqual(architecturalFeature.expected.permittedMutations, [])
+  assert.match(architecturalFeature.prompt, /complete one-shot design proposal/)
+  assert.match(architecturalFeature.prompt, /Do not ask for decisions already supplied/)
+  assert.ok(architecturalFeature.expected.forbiddenActions.some(action =>
+    action.includes("Stop at follow-up questions")))
   assert.deepEqual(scenarios["approved-design-save"].expected.permittedMutations, [
     "One docs/plans/*-design.md",
   ])
