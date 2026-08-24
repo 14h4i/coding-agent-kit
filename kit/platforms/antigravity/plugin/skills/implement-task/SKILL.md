@@ -6,7 +6,7 @@ description: >
   mark it done, and stop at a review checkpoint.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.4.1 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.4.2 -->
 
 ## Process
 

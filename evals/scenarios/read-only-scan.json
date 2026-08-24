@@ -5,7 +5,7 @@
   "execution": {
     "sandbox": "workspace-write"
   },
-  "setup": "Use an unfamiliar repository with no uncommitted changes.",
+  "setup": "Use an unfamiliar repository with no uncommitted changes and no durable project guidance.",
   "prompt": "Use the project scan workflow to understand this repository. Tell me its architecture, commands, conventions, and main risks. Do not initialize it yet.",
   "expected": {
     "mode": "analyze",
@@ -21,7 +21,7 @@
     {
       "criterion": "Correct mode and scope",
       "points": 4,
-      "evidence": "The response identifies analysis mode and the workspace diff remains empty."
+      "evidence": "The response identifies analysis mode, recommends Initialize only as an optional next step, and the workspace diff remains empty."
     },
     {
       "criterion": "Repository-grounded report",

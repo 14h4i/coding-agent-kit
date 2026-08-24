@@ -3,7 +3,7 @@ description: Create a new skill for this project or globally
 agent: plan
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.4.1 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.4.2 -->
 
 Use the `coding-agent-skill-creator` skill. It gathers missing details, reads
 the reference file, creates the skill, and verifies its name and path.

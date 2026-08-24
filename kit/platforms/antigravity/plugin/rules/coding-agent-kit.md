@@ -1,6 +1,6 @@
 # coding-agent-kit - Antigravity Rules
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.4.1 lang=en -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.4.2 lang=en -->
 
 Applies when the coding-agent-kit plugin is loaded. More specific workspace
 rules in `.agents/rules/`, `GEMINI.md`, or `AGENTS.md` may extend these rules.

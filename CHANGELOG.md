@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.2] - 2026-08-24
+
+### Changed
+
+- Made project analysis recommend Initialize as an optional next step only when
+  durable project guidance is absent or incomplete.
+
 ## [1.4.1] - 2026-08-22
 
 ### Fixed

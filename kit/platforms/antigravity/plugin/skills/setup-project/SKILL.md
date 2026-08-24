@@ -6,7 +6,7 @@ description: >
   project guidance, and verify the result.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.4.1 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.4.2 -->
 
 ## Process
 

@@ -15,8 +15,8 @@ description: >
 - **Initialize** applies when the user explicitly asks to initialize project
   docs/guidance, or when {{INVOKE_SETUP_PROJECT}} delegates that mode.
 
-If intent is unclear, stay in Analyze mode and mention that Initialize is
-available.
+If intent is unclear, stay in Analyze mode. Analyze may recommend Initialize as
+an optional next step under the criteria below.
 
 ## Analyze
 
@@ -28,6 +28,11 @@ available.
    repeated workflows that may justify project skills.
 3. Report architecture, conventions, commands, important risks, and remaining
    uncertainty with file evidence. Do not write files in this mode.
+4. Check whether durable project guidance is absent or materially incomplete.
+   If so, end with one concise optional next step to rerun this workflow in
+   Initialize mode and name only the main artifacts it would create or update.
+   Omit this suggestion when guidance is already adequate. Do not initialize
+   without an explicit request.
 
 ## Project Skill Recommendations
 

@@ -6,7 +6,7 @@ description: >
   Classify the work, explore intent, and save an approved design before a plan.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.4.1 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.4.2 -->
 
 ## Route the Request
 

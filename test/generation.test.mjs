@@ -75,6 +75,29 @@ test("Codex skills include valid presentation metadata", () => {
   }
 })
 
+test("release-owned manifests, rules, and commands match the package version", () => {
+  const manifests = [
+    "kit/platforms/codex/plugin/.codex-plugin/plugin.json",
+    "kit/platforms/claude/plugin/.claude-plugin/plugin.json",
+  ]
+  for (const path of manifests) {
+    const manifest = JSON.parse(readFileSync(join(repo, path), "utf-8"))
+    assert.equal(manifest.version, packageVersion, path)
+  }
+
+  const antigravityRule = readFileSync(
+    join(repo, "kit/platforms/antigravity/plugin/rules/coding-agent-kit.md"),
+    "utf-8",
+  )
+  assert.match(antigravityRule, new RegExp(`version=${packageVersion}(?:\\s|-->)`))
+
+  const commandDir = join(repo, "kit/platforms/opencode/commands")
+  for (const name of readdirSync(commandDir).filter(entry => entry.endsWith(".md"))) {
+    const command = readFileSync(join(commandDir, name), "utf-8")
+    assert.match(command, new RegExp(`version=${packageVersion}(?:\\s|-->)`), name)
+  }
+})
+
 test("debug workflow keeps diagnosis read-only unless repair is requested", () => {
   const template = readFileSync(join(repo, "kit/shared/skills/debug-issue/SKILL.md.template"), "utf-8")
   assert.match(template, /\*\*Diagnose\*\* is the default/)
@@ -90,6 +113,14 @@ test("scan workflow keeps project skill recommendations selective", () => {
   assert.match(template, /Do not duplicate an existing kit or repository skill/)
   assert.match(template, /Prioritize at most 1-3 recommendations/)
   assert.match(template, /A recommendation never authorizes creation/)
+})
+
+test("scan workflow conditionally recommends initialization without writing files", () => {
+  const template = readFileSync(join(repo, "kit/shared/skills/scan-project/SKILL.md.template"), "utf-8")
+  assert.match(template, /durable project guidance is absent or materially incomplete/)
+  assert.match(template, /one concise optional next step/)
+  assert.match(template, /Omit this suggestion when guidance is already adequate/)
+  assert.match(template, /Do not initialize\s+without an explicit request/)
 })
 
 test("Codex plugin declares developer and interactive presentation", () => {
