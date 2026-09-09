@@ -23,7 +23,8 @@ boundary when choosing the mode.
 
 ### 1. Reproduce and Gather Evidence
 
-- Read the report, relevant code, recent changes, logs, and existing tests.
+- Use the report, relevant code, recent changes, logs, and existing tests.
+  Reuse current evidence; fetch only missing or changed context.
 - Reproduce with the smallest reliable command or input when possible.
 - Record actual versus expected behavior. Do not edit code before there is
   enough evidence to name a plausible failure boundary.
@@ -50,8 +51,9 @@ boundary when choosing the mode.
 - Add or update regression coverage for behavior bugs when practical. Do not
   invent artificial tests for docs-only, config-only, or externally untestable
   failures.
-- Run the focused reproduction and relevant broader checks against the current
-  worktree.
+- Run the focused reproduction after the fix and complete required checks.
+  Broaden for shared behavior or unresolved risks. Reuse results only while
+  tested code, inputs, and environment are unchanged; rerun if uncertain.
 
 In Diagnose mode, report the root cause, evidence, recommended repair, and the
 verification needed after a fix. In Repair mode, report the root cause, evidence,

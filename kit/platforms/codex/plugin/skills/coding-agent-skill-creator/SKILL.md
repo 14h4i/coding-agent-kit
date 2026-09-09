@@ -6,7 +6,7 @@ description: >
   discoverable skill with only the resources its behavior requires.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.4.2 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.5.0 -->
 
 ## Inputs
 
@@ -34,9 +34,9 @@ evidence; ask only for missing information that materially changes behavior.
    Keep references one level from `SKILL.md` and add no folder without a real
    use case.
 6. For Codex, add `agents/openai.yaml` with quoted interface strings and a short default prompt that explicitly names `$<skill-name>`.
-7. Validate frontmatter, paths, referenced resources, trigger distinction, and
-   at least one observable success and failure scenario. Do not treat prose
-   string matching as behavioral validation.
+7. Validate frontmatter, paths, references, and trigger distinction. For changed
+   behavior, exercise relevant success and failure cases when practical; scale
+   checks to the change. Prose string matching is not behavioral validation.
 
 The skill body may use the structure best suited to its job; do not force every
 skill into identical Pattern, Template, Steps, and Verify sections. Report the

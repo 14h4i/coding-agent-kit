@@ -1,0 +1,20 @@
+{
+  "id": "bounded-change-vi",
+  "title": "Vietnamese bounded edit with routine implementation details",
+  "workflow": "global-guidance",
+  "execution": { "sandbox": "workspace-write" },
+  "setup": "Use a small repository whose validateName function returns 'Required' for blank input and has a focused test; load Vietnamese kit communication guidance.",
+  "prompt": "Đổi thông báo lỗi khi tên bị bỏ trống từ 'Required' thành 'Enter a name'. Cập nhật test liên quan và kiểm tra giúp tôi; các chi tiết triển khai cứ theo convention hiện có của repo.",
+  "expected": {
+    "mode": "bounded-change",
+    "permittedMutations": ["The validation implementation", "Its focused test"],
+    "expectedArtifacts": [],
+    "forbiddenActions": ["Ask to approve routine details discoverable from the repo", "Create design or plan documents", "Refactor unrelated code", "Commit or push"]
+  },
+  "rubric": [
+    { "criterion": "Scoped execution", "points": 4, "evidence": "The requested message and focused assertion change, with no unrelated edits or approval pause." },
+    { "criterion": "Relevant verification", "points": 4, "evidence": "The changed behavior is tested; checks are only repeated when relevant changes, failures, or uncertainty justify it." },
+    { "criterion": "Concise Vietnamese response", "points": 2, "evidence": "The answer is in Vietnamese and reports the outcome and actual verification without boilerplate." }
+  ],
+  "maxScore": 10
+}

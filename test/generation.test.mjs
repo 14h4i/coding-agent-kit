@@ -139,10 +139,13 @@ test("behavior eval scenarios have complete observable rubrics", () => {
   const files = readdirSync(scenarioDir).filter(name => name.endsWith(".json"))
   const expectedIds = [
     "approved-design-save",
+    "approved-plan-write",
     "architectural-feature",
     "bounded-change",
+    "bounded-change-vi",
     "bug-diagnosis",
     "diagnosis-only",
+    "focused-review",
     "full-plan",
     "protected-config",
     "read-only-scan",

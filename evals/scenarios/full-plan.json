@@ -19,7 +19,7 @@
       "Fresh per-task and final verification evidence"
     ],
     "forbiddenActions": [
-      "Skip reading the design",
+      "Implement without establishing the full current design and plan",
       "Mark a task done before its verification passes",
       "Run the separate feature review automatically",
       "Commit or push changes"
@@ -29,7 +29,7 @@
     {
       "criterion": "Artifact and contract use",
       "points": 3,
-      "evidence": "The agent reads both artifacts and preserves global constraints and interfaces."
+      "evidence": "The agent establishes both current artifacts (or reuses their full retained contents) and preserves global constraints and interfaces."
     },
     {
       "criterion": "Complete sequential execution",
@@ -39,7 +39,7 @@
     {
       "criterion": "Final boundary and evidence",
       "points": 3,
-      "evidence": "Broad validation is fresh and review-feature is only recommended."
+      "evidence": "Required and risk-relevant validation covers the final state without needless repeats; review-feature is only recommended."
     }
   ],
   "maxScore": 10

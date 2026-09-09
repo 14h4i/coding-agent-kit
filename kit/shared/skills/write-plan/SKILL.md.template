@@ -17,7 +17,8 @@ missing design from chat history or a task list.
 ## Process
 
 1. Select and read the full design. Ask only if multiple designs plausibly
-   match.
+   match and context cannot identify the intended one. Reuse its full contents
+   if still current in context; reload changed or missing material.
 2. Inspect the relevant current code and map every file to its responsibility.
 3. Write the plan with this header:
 
@@ -40,7 +41,7 @@ missing design from chat history or a task list.
 - [ ] Status
 
 **What** - exact files and outcome.
-**How** - concrete implementation details.
+**How** - implementation guidance for non-obvious choices, not speculative code.
 **Inputs/Outputs** - required when another task depends on this task.
 **Verify** - command, test, or observable check.
 ```
@@ -49,6 +50,9 @@ missing design from chat history or a task list.
    tasks, and no task contains unfinished placeholders or indirect instructions
    such as "similar to Task N".
 6. Save `docs/plans/YYYY-MM-DD-<feature-name>-plan.md` and verify it exists.
+
+A request to write this plan authorizes the plan file. Reuse approval of the
+design; do not ask for it again or repeat the saved plan in the final response.
 
 Use {{INVOKE_IMPLEMENT_TASK}} for one checkpointed task or
 {{INVOKE_IMPLEMENT_PLAN}} when the user explicitly wants all remaining tasks.

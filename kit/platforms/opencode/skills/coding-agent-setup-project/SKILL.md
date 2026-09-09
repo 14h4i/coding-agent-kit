@@ -6,7 +6,7 @@ description: >
   project guidance, and verify the result.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.4.2 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.5.0 -->
 
 ## Process
 
@@ -14,8 +14,8 @@ description: >
    inferred: product goal, users, required capabilities, deployment context,
    and material constraints.
 2. Propose the smallest suitable stack, structure, core data or request flow,
-   commands, and testing approach. State tradeoffs and wait for approval before
-   creating files or running scaffolding generators.
+   commands, and testing approach. Reuse decisions already approved; obtain
+   approval for unresolved material choices before scaffolding.
 3. Scaffold with the ecosystem's standard tool when appropriate. Avoid extras
    outside the approved scope and do not initialize Git or external services
    unless explicitly requested.
@@ -24,5 +24,5 @@ description: >
 5. Run relevant build, typecheck, lint, tests, or a focused smoke check. Report
    the commands, results, changed files, and any missing external prerequisite.
 
-Confirm before destructive actions, external writes, protected configuration,
-credentials, purchases, or material scope expansion.
+Confirm destructive actions, external writes, protected configuration,
+credentials, purchases, or scope expansion when not already authorized.

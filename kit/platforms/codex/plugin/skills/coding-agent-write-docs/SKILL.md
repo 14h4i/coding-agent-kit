@@ -6,12 +6,12 @@ description: >
   concise, accurate, and aligned with current behavior.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.4.2 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.5.0 -->
 
 ## Process
 
 1. Read the implementation, project guidance, and existing documentation that
-   owns the topic.
+   owns the topic. Reuse current context and inspect changed or missing sections.
 2. Decide whether documentation has long-term value. Do not record temporary
    implementation chatter or create a new file when an existing section owns
    the content.

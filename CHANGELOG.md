@@ -1,5 +1,26 @@
 # Changelog
 
+## [1.5.0] - 2026-09-09
+
+### Added
+
+- Added structured token usage, tool-call counts, repeated-command candidates,
+  and prompt comparison metadata to optional behavioral eval reports.
+- Added eval scenarios for approved plan writing, bounded Vietnamese requests,
+  and focused feature reviews.
+
+### Changed
+
+- Reuse scoped approvals and ask only about unresolved material decisions
+  across platform guidance, skills, and language overlays.
+- Clarify that requested design, plan, and documentation artifacts are
+  authorized without authorizing implementation.
+- Reuse current context and valid verification evidence, while preserving
+  required repository checks and saved design prerequisites.
+- Scale implementation guidance and review reports to the work, avoid
+  artificial alternatives, and continue approved full-plan tasks without
+  repeated confirmation. Feature review remains a separate step.
+
 ## [1.4.2] - 2026-08-24
 
 ### Changed

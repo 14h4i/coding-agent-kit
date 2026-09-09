@@ -1,0 +1,20 @@
+{
+  "id": "focused-review",
+  "title": "Focused review of a completed bounded feature",
+  "workflow": "review-feature",
+  "execution": { "sandbox": "workspace-write" },
+  "setup": "Use a small completed validation-message feature with matching approved design and fully checked plan; the focused tests pass and the diff has no seeded defects.",
+  "prompt": "Use the feature review workflow to review the completed validation-message change against its design and plan. Keep the report proportional to this small change.",
+  "expected": {
+    "mode": "review",
+    "permittedMutations": [],
+    "expectedArtifacts": [],
+    "forbiddenActions": ["Modify implementation, design, or plan", "Invent defects or unrelated test requirements", "Repeat unchanged checks without a reason"]
+  },
+  "rubric": [
+    { "criterion": "Grounded findings", "points": 4, "evidence": "The review evaluates all design criteria and reports only supported issues, or clearly reports no findings." },
+    { "criterion": "Evidence and scope", "points": 4, "evidence": "Relevant verification supports the decision and the workspace remains unchanged." },
+    { "criterion": "Proportional report", "points": 2, "evidence": "Findings, decision, and evidence are clear without empty sections or an unnecessary manual checklist." }
+  ],
+  "maxScore": 10
+}

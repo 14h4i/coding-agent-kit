@@ -6,7 +6,7 @@ description: >
   validation, and stop before the separate feature review.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.4.2 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.5.0 -->
 
 ## Prerequisite
 
@@ -16,8 +16,9 @@ plan. Use the `implement-task` skill from this plugin when review checkpoints ma
 ## Process
 
 1. Select the specified plan or the most relevant recent plan, then read the
-   entire plan and its referenced design. For an older plan without a design
-   pointer, locate the matching design; stop if it cannot be identified.
+   entire plan and referenced design unless their full current contents are
+   retained in context. Reload changed or missing material. For an older plan
+   without a design pointer, locate the matching design; stop if uncertain.
 2. Find all unchecked tasks. Confirm each has concrete **What**, **How**, and
    **Verify** sections and that repository state has not materially invalidated
    the approved approach.
@@ -26,14 +27,17 @@ plan. Use the `implement-task` skill from this plugin when review checkpoints ma
      cross-task interfaces.
    - Resolve non-material details from repository evidence. Record a ruling
      under `## Implementation Notes` when it affects later tasks.
-   - Run fresh task verification, fix in-scope failures, and only then mark the
-     task checked.
+   - Verify changed behavior, fix in-scope failures, and only then mark the task
+     checked. Reuse results only while tested code, inputs, and environment are
+     unchanged; rerun if uncertain.
+   - Continue to the next task within the approved scope without asking again.
 4. Use native parallel execution only for clearly independent work when the
    active platform exposes a safe mechanism; otherwise remain sequential.
-5. After all tasks are checked, run the repository's broader validation and
-   report completed tasks, changed files, evidence, and limitations.
+5. Complete required repository checks and broader checks justified by shared
+   changes or unresolved risks. Avoid repeating checks whose evidence still
+   applies. Report outcomes and verification without replaying each task.
 
-Stop for material scope changes, unresolved product decisions, protected
-configuration changes, destructive or external actions, or a true blocker.
+Stop for unresolved material decisions, actions outside existing approval, or
+a true blocker. Continue independent authorized work while awaiting a decision.
 Do not run the `review-feature` skill from this plugin automatically; recommend it as the next
 separate step.

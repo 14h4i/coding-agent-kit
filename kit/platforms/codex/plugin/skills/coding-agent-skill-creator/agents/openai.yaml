@@ -1,4 +1,4 @@
-# CODING_AGENT_KIT_MANAGED version=1.4.2
+# CODING_AGENT_KIT_MANAGED version=1.5.0
 interface:
   display_name: "Coding Agent: Skill Creator"
   short_description: "Create a focused reusable agent skill"

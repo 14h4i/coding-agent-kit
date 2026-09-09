@@ -11,7 +11,7 @@ description: >
 ## Process
 
 1. Read the implementation, project guidance, and existing documentation that
-   owns the topic.
+   owns the topic. Reuse current context and inspect changed or missing sections.
 2. Decide whether documentation has long-term value. Do not record temporary
    implementation chatter or create a new file when an existing section owns
    the content.

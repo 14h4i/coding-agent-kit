@@ -42,6 +42,32 @@ test("eval runner expands sandbox and writes execution evidence", t => {
   assert.equal(report.execution.command.at(-1), "danger-full-access")
   assert.deepEqual(report.workspace.beforeStatus, [])
   assert.deepEqual(report.workspace.afterStatus, [])
+  assert.equal(report.execution.evidence, null)
+  assert.equal(report.execution.requestedReasoningEffort, null)
+})
+
+test("eval runner persists structured usage alongside workspace and variant evidence", t => {
+  const workspace = mkdtempSync(join(tmpdir(), "coding-agent-kit-eval-"))
+  const reportPath = `${workspace}-report.json`
+  t.after(() => {
+    rmSync(workspace, { recursive: true, force: true })
+    rmSync(reportPath, { force: true })
+  })
+  spawnSync("git", ["init", "-q"], { cwd: workspace })
+  const event = { type: "turn.completed", usage: { input_tokens: 200, cached_input_tokens: 150, output_tokens: 40 } }
+  const command = [process.execPath, "-e", `console.log(${JSON.stringify(JSON.stringify(event))}); process.stdin.resume()`]
+  const result = spawnSync(process.execPath, [
+    "evals/run.mjs", "--scenario", "bounded-change", "--workspace", workspace,
+    "--command-json", JSON.stringify(command), "--report-json", reportPath,
+    "--variant", "candidate", "--confirm-cost",
+  ], { cwd: repo, encoding: "utf8" })
+  assert.equal(result.status, 0, result.stderr)
+  const report = JSON.parse(readFileSync(reportPath, "utf8"))
+  assert.equal(report.execution.variant, "candidate")
+  assert.equal(report.execution.evidence.usage.inputTokens, 200)
+  assert.equal(report.execution.evidence.usage.reasoningOutputTokens, null)
+  assert.match(report.scenario.promptSha256, /^[a-f0-9]{64}$/)
+  assert.deepEqual(report.workspace.afterStatus, [])
 })
 
 test("eval runner keeps reports outside the evaluated workspace", () => {

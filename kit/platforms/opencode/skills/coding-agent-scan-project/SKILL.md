@@ -6,7 +6,7 @@ description: >
   guidance only when initialization is explicitly requested.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.4.2 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.5.0 -->
 
 ## Choose a Mode
 
@@ -23,6 +23,8 @@ an optional next step under the criteria below.
 1. Read the root, README, manifests, directory structure, existing docs,
    AGENTS.md, and configuration that reveals commands or conventions.
    Exclude generated/vendor directories and never read secret values.
+   Reuse current retained context; use targeted searches and excerpts to fill
+   gaps instead of dumping every file or repeating an unchanged scan.
 2. Identify stack and versions, commands, directory responsibilities, core
    flows, naming/import conventions, test strategy, protected areas, and
    repeated workflows that may justify project skills.
@@ -42,8 +44,8 @@ an optional next step under the criteria below.
   generic software-engineering knowledge as a project skill.
 - Prioritize at most 1-3 recommendations. For each, state the proposed domain
   name, trigger, supporting repository paths, and concrete reusable outcome.
-- A recommendation never authorizes creation. Ask for approval before creating
-  any skill, including in Initialize mode.
+- A recommendation never authorizes creation. Obtain approval for project skills,
+  including in Initialize mode; reuse approval already given for those skills.
 
 ## Initialize
 

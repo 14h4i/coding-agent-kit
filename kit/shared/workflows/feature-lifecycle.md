@@ -11,4 +11,5 @@ Route work by the smallest artifact that makes it reliable:
   implement one task or the full plan, then run the separate feature review.
 
 A detailed request can shorten design discussion, but feature work still needs
-the saved design artifact before a plan is created.
+the saved design artifact before a plan is created. Reuse prior approval and
+continue within the authorized scope rather than reopening settled decisions.

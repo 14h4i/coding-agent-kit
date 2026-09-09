@@ -6,7 +6,7 @@ description: >
   Classify the work, explore intent, and save an approved design before a plan.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.4.2 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.5.0 -->
 
 ## Route the Request
 
@@ -21,21 +21,21 @@ An explicit request to use this skill means the user wants the design process.
 
 ## Design Process
 
-1. Read relevant code, project guidance, README, and existing docs. Do not ask
-   questions the repository can answer.
+1. Establish relevant code, guidance, and docs context. Reuse current retained
+   content; read what changed or is missing. Do not ask what the repo can answer.
 2. Ask only questions whose answers materially affect behavior, scope, or the
    chosen approach.
-3. Compare 2-3 viable approaches with concise tradeoffs. Recommend the option
-   that best fits the existing system.
+3. Compare viable approaches only when a material choice remains. If the user
+   approved an approach, validate its fit without inventing alternatives.
 4. Present a design with:
    - Goal and observable success criteria.
    - Constraints and compatibility requirements.
-   - Chosen approach and material alternatives.
+   - Chosen approach and material alternatives, when relevant.
    - Affected areas and responsibilities.
    - Behavior, data, and error flow when relevant.
    - Testing approach and out-of-scope work.
-5. Wait for approval. A clear request may make the design short, but does not
-   skip the design artifact for feature work.
+5. Obtain approval if it has not already been given for this scope. A clear
+   request may shorten discussion, but feature work still needs the design file.
 6. After approval, save the complete design to
    `docs/plans/YYYY-MM-DD-<feature-name>-design.md` and verify it exists.
 

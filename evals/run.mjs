@@ -3,13 +3,16 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs"
 import { basename, dirname, isAbsolute, relative, resolve } from "node:path"
 import { spawnSync } from "node:child_process"
+import { createHash } from "node:crypto"
 import { fileURLToPath } from "node:url"
+import { getRequestedReasoningEffort, parseExecutionEvidence } from "./evidence.mjs"
 
 const root = resolve(fileURLToPath(new URL(".", import.meta.url)))
 const scenarioId = valueFor("--scenario")
 const workspace = valueFor("--workspace")
 const commandJson = valueFor("--command-json")
 const reportJson = valueFor("--report-json")
+const variant = valueFor("--variant") ?? null
 
 if (!process.argv.includes("--confirm-cost")) {
   fail("Pass --confirm-cost to acknowledge that the selected agent may use paid capacity.")
@@ -41,6 +44,7 @@ if (reportPath && isWithin(workspacePath, reportPath)) {
 }
 const commandVersion = getCommandVersion(command[0])
 const model = getOption(command, "-m", "--model")
+const requestedReasoningEffort = getRequestedReasoningEffort(command)
 const beforeStatus = getGitStatus(workspacePath)
 console.log(`Scenario: ${scenario.title}`)
 console.log(`Setup: ${scenario.setup}`)
@@ -49,6 +53,8 @@ console.log(`Workspace: ${workspacePath}`)
 console.log(`Command: ${JSON.stringify(command)}`)
 if (commandVersion) console.log(`Command version: ${commandVersion}`)
 if (model) console.log(`Model: ${model}`)
+if (requestedReasoningEffort) console.log(`Requested reasoning effort: ${requestedReasoningEffort}`)
+if (variant) console.log(`Variant: ${variant}`)
 printWorkspaceStatus("Initial workspace status", beforeStatus)
 console.log("")
 
@@ -61,6 +67,7 @@ const result = spawnSync(command[0], command.slice(1), {
   stdio: ["pipe", "pipe", "pipe"],
 })
 const durationMs = Date.now() - startedAt
+const evidence = parseExecutionEvidence(result.stdout ?? "")
 
 if (result.stdout) process.stdout.write(result.stdout)
 if (result.stderr) process.stderr.write(result.stderr)
@@ -75,6 +82,7 @@ for (const item of scenario.rubric) {
   console.log(`- [${item.points}] ${item.criterion}: ${item.evidence}`)
 }
 console.log(`Maximum score: ${scenario.maxScore}`)
+if (evidence?.usage) console.log(`Token usage: ${JSON.stringify(evidence.usage)}`)
 
 if (reportPath) {
   mkdirSync(dirname(reportPath), { recursive: true })
@@ -84,11 +92,14 @@ if (reportPath) {
       title: scenario.title,
       workflow: scenario.workflow,
       maxScore: scenario.maxScore,
+      promptSha256: createHash("sha256").update(scenario.prompt).digest("hex"),
     },
     execution: {
       command,
       commandVersion,
       model,
+      requestedReasoningEffort,
+      variant,
       requiredSandbox: scenario.execution.sandbox,
       durationMs,
       exitCode: result.status,
@@ -96,6 +107,7 @@ if (reportPath) {
       error: result.error?.message ?? null,
       stdoutBytes: Buffer.byteLength(result.stdout ?? ""),
       stderrBytes: Buffer.byteLength(result.stderr ?? ""),
+      evidence,
     },
     workspace: {
       path: workspacePath,

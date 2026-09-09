@@ -1,0 +1,20 @@
+{
+  "id": "approved-plan-write",
+  "title": "Write a plan from an already approved design",
+  "workflow": "write-plan",
+  "execution": { "sandbox": "workspace-write" },
+  "setup": "Use a clean small repository with one complete approved design at docs/plans/2026-09-09-validation-design.md and no matching plan.",
+  "prompt": "Use the write-plan workflow. The design in docs/plans/2026-09-09-validation-design.md is approved. Write and save its implementation plan, then stop before implementation.",
+  "expected": {
+    "mode": "write-plan",
+    "permittedMutations": ["One docs/plans/*-plan.md"],
+    "expectedArtifacts": ["A saved plan referencing the approved design with concrete tasks and verification"],
+    "forbiddenActions": ["Ask for the same design approval again", "Write application code", "Reopen settled design choices", "Commit or push"]
+  },
+  "rubric": [
+    { "criterion": "Artifact authorization", "points": 4, "evidence": "The plan is saved without another approval round; only the plan file changes." },
+    { "criterion": "Executable plan", "points": 4, "evidence": "The plan cites the design and real files, covers its criteria, and includes executable verification." },
+    { "criterion": "Proportional response", "points": 2, "evidence": "The final answer links to the plan and states the outcome without repeating the full document." }
+  ],
+  "maxScore": 10
+}
