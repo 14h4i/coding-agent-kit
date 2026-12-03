@@ -1,4 +1,4 @@
-# CODING_AGENT_KIT_MANAGED version=1.5.0
+# CODING_AGENT_KIT_MANAGED version=1.5.1
 interface:
   display_name: "Coding Agent: Implement Plan"
   short_description: "Implement and verify all remaining tasks"

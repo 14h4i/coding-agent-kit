@@ -6,7 +6,7 @@ description: >
   discoverable skill with only the resources its behavior requires.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.5.0 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.5.1 -->
 
 ## Inputs
 

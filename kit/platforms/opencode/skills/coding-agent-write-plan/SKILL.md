@@ -6,7 +6,7 @@ description: >
   independently verifiable tasks with preserved cross-task contracts.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.5.0 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.5.1 -->
 
 ## Prerequisite
 
@@ -56,4 +56,5 @@ design; do not ask for it again or repeat the saved plan in the final response.
 
 Use coding-agent-implement-task for one checkpointed task or
 coding-agent-implement-plan when the user explicitly wants all remaining tasks.
-Run coding-agent-review-feature separately after implementation.
+Recommend starting implementation in a new session; the saved plan carries the
+state. Run coding-agent-review-feature separately after implementation.

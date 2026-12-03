@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.1] - 2026-12-03
+
+### Changed
+
+- Recommend starting implementation and the separate feature review in a new
+  session, since saved designs and plans carry the workflow state.
+- Documented session and effort-level guidance for the Claude workflow.
+
 ## [1.5.0] - 2026-09-09
 
 ### Added

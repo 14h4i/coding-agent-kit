@@ -6,7 +6,7 @@ description: >
   independently verifiable tasks with preserved cross-task contracts.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.5.0 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.5.1 -->
 
 ## Prerequisite
 
@@ -56,4 +56,5 @@ design; do not ask for it again or repeat the saved plan in the final response.
 
 Use the `implement-task` skill from this plugin for one checkpointed task or
 the `implement-plan` skill from this plugin when the user explicitly wants all remaining tasks.
-Run the `review-feature` skill from this plugin separately after implementation.
+Recommend starting implementation in a new session; the saved plan carries the
+state. Run the `review-feature` skill from this plugin separately after implementation.

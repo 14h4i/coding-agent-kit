@@ -6,7 +6,7 @@ description: >
   validation, and stop before the separate feature review.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.5.0 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.5.1 -->
 
 ## Prerequisite
 
@@ -40,4 +40,5 @@ plan. Use coding-agent-implement-task when review checkpoints matter.
 Stop for unresolved material decisions, actions outside existing approval, or
 a true blocker. Continue independent authorized work while awaiting a decision.
 Do not run coding-agent-review-feature automatically; recommend it as the next
-separate step.
+separate step in a new session, so the review starts without the implementation
+context.

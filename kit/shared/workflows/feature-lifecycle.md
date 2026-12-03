@@ -13,3 +13,6 @@ Route work by the smallest artifact that makes it reliable:
 A detailed request can shorten design discussion, but feature work still needs
 the saved design artifact before a plan is created. Reuse prior approval and
 continue within the authorized scope rather than reopening settled decisions.
+
+Saved designs and plans carry the workflow state, so implementation and the
+separate review can each start in a new session instead of one long session.

@@ -6,7 +6,7 @@ description: >
   mark it done, and stop at a review checkpoint.
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.5.0 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.5.1 -->
 
 ## Process
 
@@ -29,4 +29,6 @@ description: >
 
 Stop for unresolved material decisions, actions outside existing approval, or
 a blocker that cannot be solved within the task. Do not start the next task
-automatically.
+automatically. When no unchecked tasks remain, recommend
+/coding-agent-kit:review-feature in a new session, so the review starts without the
+implementation context.

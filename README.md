@@ -363,6 +363,23 @@ The scan workflow is read-only by default. Its Initialize mode creates or
 updates project docs and `CLAUDE.md`. It does not edit Claude settings, hooks, monitors, MCP, permissions, sandbox, auth,
 telemetry, model, or provider configuration unless you explicitly ask for that.
 
+### Sessions and Effort
+
+Saved designs and plans carry the workflow state, so start a new session at
+each checkpoint instead of continuing one long session. Choose the effort level
+when you open the session:
+
+| Work | Session | Effort |
+| --- | --- | --- |
+| Design and plan | One session | `high` |
+| Implementation | New session | `medium` |
+| Review | New session | `high` |
+| Debug and fix | One session for diagnosis and fix | `high` |
+
+Stay in the current session while work is unfinished or depends on discussion
+not yet saved to a file. Raise effort one level only when Claude skips files,
+skips tests, or stops partway.
+
 ---
 
 ## Existing Codex Setups

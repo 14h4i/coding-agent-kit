@@ -3,7 +3,7 @@ description: Scan and set up opencode for an existing project
 agent: build
 ---
 
-<!-- CODING_AGENT_KIT_MANAGED version=1.5.0 -->
+<!-- CODING_AGENT_KIT_MANAGED version=1.5.1 -->
 
 Use the `coding-agent-scan-project` skill in Initialize mode.
 

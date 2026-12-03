@@ -40,4 +40,5 @@ plan. Use {{INVOKE_IMPLEMENT_TASK}} when review checkpoints matter.
 Stop for unresolved material decisions, actions outside existing approval, or
 a true blocker. Continue independent authorized work while awaiting a decision.
 Do not run {{INVOKE_REVIEW_FEATURE}} automatically; recommend it as the next
-separate step.
+separate step in a new session, so the review starts without the implementation
+context.

@@ -29,4 +29,6 @@ description: >
 
 Stop for unresolved material decisions, actions outside existing approval, or
 a blocker that cannot be solved within the task. Do not start the next task
-automatically.
+automatically. When no unchecked tasks remain, recommend
+{{INVOKE_REVIEW_FEATURE}} in a new session, so the review starts without the
+implementation context.

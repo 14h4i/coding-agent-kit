@@ -56,4 +56,5 @@ design; do not ask for it again or repeat the saved plan in the final response.
 
 Use {{INVOKE_IMPLEMENT_TASK}} for one checkpointed task or
 {{INVOKE_IMPLEMENT_PLAN}} when the user explicitly wants all remaining tasks.
-Run {{INVOKE_REVIEW_FEATURE}} separately after implementation.
+Recommend starting implementation in a new session; the saved plan carries the
+state. Run {{INVOKE_REVIEW_FEATURE}} separately after implementation.
